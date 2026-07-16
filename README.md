@@ -6,18 +6,24 @@ NestJS.
 
 ## Arranque
 
-Requiere Docker. Nada más.
+Requiere Docker. Nada más — ni Node, ni PostgreSQL, ni nada instalado en la
+máquina.
 
 ```bash
-cp .env.example .env     # ajusta las contraseñas si quieres
-npm install
-npm run db:up
-npm test
+cp .env.example .env     # pon un JWT_SECRET: openssl rand -hex 32
+docker compose up -d
 ```
+
+Eso levanta los **8 contenedores**: los 4 microservicios, PostgreSQL, Redis,
+RabbitMQ y Adminer. Cuando `http://localhost:3000/docs` responde, el sistema
+está listo.
 
 La base se construye sola: la imagen oficial de PostgreSQL ejecuta todo
 `db/init/*.sql` en orden al primer arranque. No hay que restaurar ningún dump —
 el SQL versionado **es** la fuente de verdad, y la base se deriva de él.
+
+Para correr los tests hace falta Node en la máquina (`npm install && npm run test:all`),
+porque el arnés de pruebas vive fuera de los contenedores y les habla por HTTP.
 
 ## Qué mirar
 
@@ -33,26 +39,25 @@ Credenciales de Adminer: sistema `PostgreSQL`, servidor `postgres`, usuario
 ## Comandos
 
 ```bash
-npm test              # toda la suite contra postgres real
-npm run test:watch    # re-corre lo que tocas
-npm test -- procesar  # filtra por nombre
+docker compose up -d          # todo el stack
+docker compose down           # parar (los datos sobreviven en el volumen)
+docker compose down -v        # parar y borrar los datos
+docker compose logs -f        # ver los logs
 
-npm run db:up         # levanta y espera a que postgres responda
-npm run db:reset      # borra el volumen y reconstruye desde db/init
+npm run test:db       # 54 tests de la capa de datos
+npm run test:e2e      # 70 tests contra la API real
+npm run test:all      # los dos, en serie
 npm run db:psql       # consola SQL
-npm run db:down       # baja los contenedores (los datos sobreviven)
-
-npm run stack:up      # base + servicios compilados y arrancados
-npm run stack:down    # para los servicios
-npm run test:e2e      # e2e contra el stack real (requiere stack:up)
-npm run test:all      # db y e2e, en serie
 
 npm run postman       # regenera la colección desde el openapi del gateway
 npm run postman:run   # la corre entera con newman
 ```
 
-Los tests corren contra PostgreSQL real, no mocks. Si ves `ECONNREFUSED`, la
-base no está arriba: `npm run db:up`.
+Para desarrollar con recarga rápida, `npm run dev:up` deja la infra en Docker y
+los servicios en local: reconstruir una imagen por cada cambio sería insufrible.
+
+Los tests corren contra PostgreSQL y la API reales, no mocks. Si ves
+`ECONNREFUSED`, el stack no está arriba: `docker compose up -d`.
 
 ## Entregables por ejercicio
 
@@ -98,16 +103,19 @@ Y vuelve a hacer login: el rol viaja dentro del JWT.
 
 ## Arquitectura
 
+Ocho contenedores, uno solo con puerto expuesto:
+
 ```
                     ┌──────────────┐
    cliente ────────▶│ api-gateway  │  :3000  JWT · rate limit · Swagger
                     └──────┬───────┘
-                           │  RabbitMQ (RPC + eventos)
+                           │  RabbitMQ
           ┌────────────────┼────────────────┐
           ▼                ▼                ▼
    ┌────────────┐   ┌────────────┐   ┌────────────┐
    │auth-service│   │wallet-svc  │   │credit-svc  │
    └─────┬──────┘   └─────┬──────┘   └─────┬──────┘
+         │ auth_svc       │ wallet_svc     │ credit_svc
          │ schema auth    │ schema wallet  │ schema credit
          └────────────────┼────────────────┘
                           ▼
@@ -115,6 +123,9 @@ Y vuelve a hacer login: el rol viaja dentro del JWT.
                  │  postgres:16     │      │ redis:7 │
                  └──────────────────┘      └─────────┘
 ```
+
+Los tres servicios de dominio **no exponen puerto**: sólo escuchan RabbitMQ. La
+superficie de ataque es un único punto de entrada.
 
 Los tres servicios comparten **instancia**, no **datos**: cada uno se conecta con
 su propio usuario de PostgreSQL y sólo alcanza su schema. Si `wallet_svc` intenta

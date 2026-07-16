@@ -1,3 +1,26 @@
+# ---------------------------------------------------------------- servicios
+# Dentro de la red de compose los hosts son los nombres de servicio, no
+# localhost: cada contenedor tiene su propio loopback.
+x-servicio-comun: &servicio-comun
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: unless-stopped
+  environment: &entorno-comun
+    NODE_ENV: production
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: 5432
+    POSTGRES_DB: ${POSTGRES_DB}
+    RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    REDIS_HOST: redis
+    REDIS_PORT: 6379
+    JWT_SECRET: ${JWT_SECRET}
+  depends_on:
+    postgres:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
+
 services:
   postgres:
     image: postgres:16-alpine
@@ -53,6 +76,70 @@ services:
       ADMINER_DEFAULT_SERVER: postgres
     depends_on:
       postgres:
+        condition: service_healthy
+
+  auth-service:
+    <<: *servicio-comun
+    container_name: fintech-auth
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: auth-service
+    environment:
+      <<: *entorno-comun
+      AUTH_DB_USER: auth_svc
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD}
+
+  wallet-service:
+    <<: *servicio-comun
+    container_name: fintech-wallet
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: wallet-service
+    environment:
+      <<: *entorno-comun
+      WALLET_DB_USER: wallet_svc
+      WALLET_DB_PASSWORD: ${WALLET_DB_PASSWORD}
+
+  credit-service:
+    <<: *servicio-comun
+    container_name: fintech-credit
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: credit-service
+    environment:
+      <<: *entorno-comun
+      CREDIT_DB_USER: credit_svc
+      CREDIT_DB_PASSWORD: ${CREDIT_DB_PASSWORD}
+      REPORTING_DB_USER: reporting_svc
+      REPORTING_DB_PASSWORD: ${REPORTING_DB_PASSWORD}
+
+  api-gateway:
+    <<: *servicio-comun
+    container_name: fintech-gateway
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE: api-gateway
+    environment:
+      <<: *entorno-comun
+      PORT: 3000
+    # El único servicio con puerto expuesto. Los tres de dominio sólo escuchan
+    # rabbit: no tienen puerto que atacar.
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
         condition: service_healthy
 
 volumes:
