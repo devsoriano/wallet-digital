@@ -1,0 +1,664 @@
+{
+  "item": [
+    {
+      "id": "4be6a23a-e5b5-469a-8f14-a91512366116",
+      "name": "auth",
+      "description": {
+        "content": "",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "af9004d9-f458-4022-bdb2-e4d5e31ee5da",
+          "name": "Registra un usuario y devuelve sus tokens",
+          "request": {
+            "name": "Registra un usuario y devuelve sus tokens",
+            "description": {},
+            "url": {
+              "path": [
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/auth/register"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"Password123!\",\n  \"firstName\": \"Rafael\",\n  \"lastName\": \"Soriano\",\n  \"documentType\": \"CC\",\n  \"documentNumber\": \"{{testDocumento}}\",\n  \"phone\": \"+573001234567\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "4847baf0-a08c-414e-9839-4c9b05e287e9",
+              "name": "Usuario creado",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"rafael@fintech.test\",\n  \"password\": \"Password123!\",\n  \"firstName\": \"Rafael\",\n  \"lastName\": \"Soriano\",\n  \"documentType\": \"CC\",\n  \"documentNumber\": \"1012345678\",\n  \"phone\": \"+573001234567\",\n  \"birthDate\": \"1990-05-14\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "675ca2fa-d3eb-447e-8a06-b74bfb4d4ecc",
+              "name": "Datos inválidos",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"rafael@fintech.test\",\n  \"password\": \"Password123!\",\n  \"firstName\": \"Rafael\",\n  \"lastName\": \"Soriano\",\n  \"documentType\": \"CC\",\n  \"documentNumber\": \"1012345678\",\n  \"phone\": \"+573001234567\",\n  \"birthDate\": \"1990-05-14\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "eb067e78-98b1-43fc-9427-f7668e62f7b0",
+              "name": "El email o documento ya existe",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"rafael@fintech.test\",\n  \"password\": \"Password123!\",\n  \"firstName\": \"Rafael\",\n  \"lastName\": \"Soriano\",\n  \"documentType\": \"CC\",\n  \"documentNumber\": \"1012345678\",\n  \"phone\": \"+573001234567\",\n  \"birthDate\": \"1990-05-14\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const n = Date.now();",
+                  "pm.environment.set(\"testEmail\", `postman-${n}@fintech.test`);",
+                  "pm.environment.set(\"testDocumento\", String(n).slice(-10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"devuelve tokens\", () => {",
+                  "  const b = pm.response.json();",
+                  "  pm.expect(b.tokens.accessToken).to.be.a(\"string\");",
+                  "  pm.expect(b.tokens.refreshToken).to.be.a(\"string\");",
+                  "});",
+                  "pm.test(\"no filtra el hash de la contraseña\", () => {",
+                  "  pm.expect(pm.response.text()).to.not.include(\"argon2\");",
+                  "  pm.expect(pm.response.text()).to.not.include(\"password_hash\");",
+                  "});",
+                  "// El token queda disponible para el resto de la colección.",
+                  "const b = pm.response.json();",
+                  "pm.environment.set(\"accessToken\", b.tokens.accessToken);",
+                  "pm.environment.set(\"refreshToken\", b.tokens.refreshToken);",
+                  "pm.environment.set(\"userId\", b.user.id);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "0904e506-816c-4383-b74d-45953ee6904f",
+          "name": "Autentica y devuelve tokens",
+          "request": {
+            "name": "Autentica y devuelve tokens",
+            "description": {},
+            "url": {
+              "path": [
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/auth/login"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"Password123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "aacc6e24-3fd8-44ae-8096-4df975f087b2",
+              "name": "Autenticado",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"rafael@fintech.test\",\n  \"password\": \"Password123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "40f780ce-2fe5-494b-baf6-4490f6f5effc",
+              "name": "Credenciales inválidas",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"rafael@fintech.test\",\n  \"password\": \"Password123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "f2a6cc44-1656-49b2-b99e-cf6030a2f206",
+              "name": "Demasiados intentos",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"rafael@fintech.test\",\n  \"password\": \"Password123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"devuelve un access token\", () => {",
+                  "  pm.expect(pm.response.json().tokens.accessToken).to.be.a(\"string\");",
+                  "});",
+                  "const b = pm.response.json();",
+                  "pm.environment.set(\"accessToken\", b.tokens.accessToken);",
+                  "pm.environment.set(\"refreshToken\", b.tokens.refreshToken);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "6fdb32f3-7cba-4e9a-be64-d9978375db32",
+          "name": "Rota el refresh token y emite un access nuevo",
+          "request": {
+            "name": "Rota el refresh token y emite un access nuevo",
+            "description": {},
+            "url": {
+              "path": [
+                "auth",
+                "refresh"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/auth/refresh"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "83b96f6d-51d0-4d63-ab07-24b37984c4f1",
+              "name": "Refresh token inválido o expirado",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "refresh"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refreshToken\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"emite un access nuevo\", () => {",
+                  "  pm.expect(pm.response.json().accessToken).to.be.a(\"string\");",
+                  "});",
+                  "// El refresh es rotativo: el token viejo ya no sirve, hay que guardar el nuevo.",
+                  "const b = pm.response.json();",
+                  "pm.environment.set(\"accessToken\", b.accessToken);",
+                  "pm.environment.set(\"refreshToken\", b.refreshToken);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "96f89c26-d8b4-43c9-b13f-9c068252f2d8",
+          "name": "Devuelve el usuario del token",
+          "request": {
+            "name": "Devuelve el usuario del token",
+            "description": {},
+            "url": {
+              "path": [
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/auth/me"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "fc6e3b05-5f96-471f-9909-145a5f977b7c",
+              "name": "Falta el token o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"es el usuario del token\", () => {",
+                  "  pm.expect(pm.response.json().id).to.eql(pm.environment.get(\"userId\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "12108c17-9203-41d3-a447-baecf23c31ab",
+          "name": "Revoca todos los refresh tokens del usuario",
+          "request": {
+            "name": "Revoca todos los refresh tokens del usuario",
+            "description": {},
+            "url": {
+              "path": [
+                "auth",
+                "logout"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/auth/logout"
+            },
+            "method": "POST"
+          },
+          "response": [
+            {
+              "id": "0724e2c2-1381-48ff-94ca-28b1628d5ff8",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "logout"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ],
+      "event": []
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "info": {
+    "_postman_id": "d6eaaf5f-9a07-4f77-9dfa-4ba2a8cc4589",
+    "name": "Wallet + Crédito",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Generada desde el OpenAPI del gateway con scripts/generate-postman.js.\n\nEl token se captura solo: corre \"Registro\" o \"Login\" y el resto de peticiones ya van autenticadas. No hace falta copiar nada a mano.\n\nRequiere el stack arriba: npm run stack:up"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  }
+}

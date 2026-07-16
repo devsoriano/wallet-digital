@@ -20,7 +20,10 @@
     "stack:up": "npm run db:up && npm run build && (npm run start:auth & npm run start:gw & sleep 8)",
     "stack:down": "pkill -f 'dist/apps' || true",
     "test:e2e": "jest --selectProjects e2e",
-    "test:all": "jest --selectProjects db && jest --selectProjects e2e"
+    "test:all": "jest --selectProjects db && jest --selectProjects e2e",
+    "openapi": "curl -sf http://localhost:3000/docs-json -o docs/openapi.json && echo 'docs/openapi.json actualizado'",
+    "postman": "npm run openapi && node scripts/generate-postman.js",
+    "postman:run": "newman run postman/fintech.postman_collection.json -e postman/fintech.postman_environment.json"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.24",
@@ -31,6 +34,8 @@
     "@types/pg": "^8.20.0",
     "@types/supertest": "^7.2.1",
     "jest": "^30.4.2",
+    "newman": "^6.2.2",
+    "openapi-to-postmanv2": "^6.3.0",
     "supertest": "^7.2.2",
     "ts-jest": "^29.4.11",
     "typescript": "^5.9.3"

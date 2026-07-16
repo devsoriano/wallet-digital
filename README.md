@@ -25,7 +25,7 @@ el SQL versionado **es** la fuente de verdad, y la base se deriva de él.
 |---|---|
 | Base de datos (UI web) | http://localhost:8080 — Adminer |
 | Colas | http://localhost:15672 — RabbitMQ (`guest`/`guest`) |
-| API | http://localhost:3000/docs — Swagger *(pendiente: Plan 2)* |
+| API | http://localhost:3000/docs — Swagger |
 
 Credenciales de Adminer: sistema `PostgreSQL`, servidor `postgres`, usuario
 `postgres`, contraseña `postgres_dev_only`, base `fintech`.
@@ -41,6 +41,14 @@ npm run db:up         # levanta y espera a que postgres responda
 npm run db:reset      # borra el volumen y reconstruye desde db/init
 npm run db:psql       # consola SQL
 npm run db:down       # baja los contenedores (los datos sobreviven)
+
+npm run stack:up      # base + servicios compilados y arrancados
+npm run stack:down    # para los servicios
+npm run test:e2e      # e2e contra el stack real (requiere stack:up)
+npm run test:all      # db y e2e, en serie
+
+npm run postman       # regenera la colección desde el openapi del gateway
+npm run postman:run   # la corre entera con newman
 ```
 
 Los tests corren contra PostgreSQL real, no mocks. Si ves `ECONNREFUSED`, la
@@ -53,7 +61,7 @@ base no está arriba: `npm run db:up`.
 | **1** — Modelado | `db/init/0[1-4]*.sql` · [docs/ER.md](docs/ER.md) · [docs/decisiones.md](docs/decisiones.md) |
 | **2** — Consultas avanzadas | `db/queries/*.sql` |
 | **3** — Funciones y triggers | `db/init/05-functions.sql` · `db/init/06-triggers.sql` |
-| **4** — API REST | *(pendiente: Planes 2–4)* |
+| **4** — API REST | `apps/*` · Swagger en `/docs` · [postman/](postman/) |
 
 ## Arquitectura
 
@@ -103,14 +111,14 @@ SELECT * FROM wallet.reconciliar();
 
 ## Estado
 
-Capa de datos completa y verificada: **54 tests** en verde.
+**69 tests** en verde: 54 de la capa de datos, 15 e2e contra el stack real.
 
 - [x] Esquema, roles y aislamiento por `GRANT`
 - [x] Las 3 funciones del Ejercicio 3 + trigger + reconciliación
 - [x] Seed de 6 meses con créditos en todos los estados
 - [x] Los 4 reportes del Ejercicio 2
 - [x] ER y decisiones de diseño
-- [ ] auth-service + gateway (JWT, roles)
+- [x] auth-service + gateway: JWT, roles, rate limiting en Redis
+- [x] Swagger y colección Postman (auth)
 - [ ] wallet-service (idempotencia por API)
 - [ ] credit-service (saga de desembolso)
-- [ ] Colección Postman
