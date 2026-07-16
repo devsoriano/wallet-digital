@@ -139,8 +139,8 @@ Los tres servicios comparten **instancia**, no **datos**: cada uno se conecta co
 su propio usuario de PostgreSQL y sólo alcanza su schema. Si `wallet_svc` intenta
 leer `credit`, el motor lo rechaza con `42501`. Hay tests que lo comprueban.
 
-El razonamiento completo está en [docs/decisiones.md](docs/decisiones.md); el
-diseño en [docs/superpowers/specs/](docs/superpowers/specs/).
+El razonamiento completo está en [docs/arquitectura.md](docs/arquitectura.md) y
+[docs/decisiones.md](docs/decisiones.md).
 
 ## Probarlo a mano
 

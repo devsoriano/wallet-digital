@@ -1,8 +1,8 @@
-# Wallet Digital + Sistema de Crédito — Diseño
+# Arquitectura
 
-**Fecha:** 2026-07-16
-**Origen:** Examen Práctico para Desarrollador Backend
-**Estado:** Aprobado
+Documento de diseño del sistema: qué se construyó, por qué, y qué se descartó en
+el camino. Las decisiones puntuales de modelado están en
+[decisiones.md](decisiones.md); el modelo de datos, en [ER.md](ER.md).
 
 ## 1. Objetivo
 
@@ -27,8 +27,13 @@ justifica contra uno de ellos:
 
 ## 2. Decisiones de arquitectura
 
-Cuatro decisiones tomadas durante el brainstorming, con su justificación y la
-alternativa descartada.
+Cinco decisiones que condicionan todo lo demás. Cada una lleva su justificación,
+la alternativa que se descartó y —donde aplica— la condición bajo la que habría
+que revisarla.
+
+Se documentan las alternativas descartadas a propósito: una decisión sin su
+contexto se convierte, seis meses después, en una convención que nadie recuerda
+por qué existe y que el siguiente en llegar deshace sin saber qué rompe.
 
 ### 2.1 Una instancia PostgreSQL, un schema por servicio
 
@@ -461,28 +466,34 @@ estuviera mal, este test falla. Es la evidencia de que el diseño aguanta.
 La colección de Postman se genera desde el OpenAPI de Swagger, con scripts que
 capturan el JWT del login y lo propagan automáticamente.
 
-## 11. Etapas
+## 11. Orden de construcción
 
-El orden no es 1→2→3→4. Las funciones preceden a la API porque la API las consume;
-los reportes necesitan seed para poder verificarse.
+El sistema no se construyó en el orden en que el enunciado numera los ejercicios,
+y la diferencia no es capricho: **cada capa se levantó sobre otra ya verificada**.
 
-| # | Etapa | Verificación de cierre |
+Las funciones PL/pgSQL van antes que la API porque la API las consume: escribir
+los endpoints primero significaría probarlos contra una lógica de negocio que aún
+no existe, y descubrir en el último momento que la firma que fija el examen no
+encaja. Los reportes van después del seed porque un reporte sin datos con la forma
+correcta no se puede verificar — el de crecimiento mensual, sin varios meses de
+historia, devuelve una fila y `NULL`, y parece roto aunque el SQL sea perfecto.
+
+| Orden | Capa | Cómo se supo que estaba lista |
 |---|---|---|
-| 0 | Fundaciones: monorepo Nest, compose, healthchecks | `docker compose up` deja los 7 contenedores sanos |
-| 1 | **Ej. 1** — esquema, roles, grants, índices, ER | `wallet_svc` recibe *permission denied* al leer `credit` |
-| 2 | **Ej. 3** — funciones y triggers | Pasa el test de concurrencia: el dinero cuadra |
-| 3 | Seed de 6 meses | Datos en todos los estados de crédito |
-| 4 | **Ej. 2** — los cuatro reportes | Cada uno devuelve filas con sentido sobre el seed |
-| 5 | auth-service + gateway: JWT, roles | Corte vertical: registro → login → `/auth/me` |
-| 6 | wallet-service | Transferencia end-to-end vía HTTP, con idempotencia |
-| 7 | credit-service + saga de desembolso | Aprobar genera plan y acredita la wallet |
-| 8 | Transversales: rate limit, filtro SQLSTATE→HTTP, Swagger | Fondos insuficientes responde `422`, no `500` |
-| 9 | E2E + cobertura | ≥80%, suite verde |
-| 10 | Entregables: Postman, README, docs | Un evaluador clona y arranca con un comando |
+| 1 | Infraestructura: compose, monorepo | Los contenedores arrancan sanos |
+| 2 | **Ej. 1** — esquema, roles, `GRANT`, índices | `wallet_svc` recibe `42501` al leer `credit` |
+| 3 | **Ej. 3** — funciones y triggers | 100 transferencias cruzadas en paralelo: el dinero cuadra |
+| 4 | Seed de 6 meses | Créditos en los 8 estados, morosos incluidos |
+| 5 | **Ej. 2** — los cuatro reportes | Cada uno devuelve filas con sentido sobre el seed |
+| 6 | auth-service + gateway | Corte vertical: registro → login → `/auth/me` |
+| 7 | wallet-service | Transferencia end-to-end, con idempotencia |
+| 8 | credit-service + saga | Aprobar genera plan y acredita la wallet |
+| 9 | Transversales: rate limit, SQLSTATE→HTTP | Fondos insuficientes responde `422`, no `500` |
+| 10 | Entregables: Postman, Swagger, docs | Se clona y arranca con un comando |
 
-Modo de ejecución acordado: **continuo**. Las etapas se ejecutan sin paradas de
-aprobación; solo se interrumpe ante un fallo real o una decisión de diseño no
-cubierta por este documento. Cada verificación se ejecuta y se reporta con su salida.
+La columna de la derecha es lo que importa: cada capa cerró con una **comprobación
+ejecutable**, no con una revisión visual. Es lo que permitió que un bug del orden
+de bloqueo apareciera en un test de concurrencia y no un viernes en producción.
 
 ## 12. Fuera de alcance
 
