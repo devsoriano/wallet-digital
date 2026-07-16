@@ -12,6 +12,15 @@ export const pool = new Pool({
   user: 'postgres',
   password: 'postgres_dev_only',
   max: 20,
+
+  // Una query que se queda esperando un lock muere a los 5s con SQLSTATE 57014
+  // en vez de colgarse hasta que Jest corte por timeout. La diferencia importa:
+  // un fallo con código es un diagnóstico, un timeout de 30s es una adivinanza.
+  statement_timeout: 5000,
+
+  // Sin esto, cuando el pool se agota (justo lo que pasa si las transacciones
+  // se abrazan) la petición espera indefinidamente y el síntoma tapa la causa.
+  connectionTimeoutMillis: 5000,
 });
 
 export async function resetDb(): Promise<void> {

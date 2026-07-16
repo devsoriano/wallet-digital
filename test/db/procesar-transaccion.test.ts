@@ -93,8 +93,13 @@ describe('procesar_transaccion', () => {
     );
     const resultados = await Promise.allSettled(ops);
 
-    const fallidas = resultados.filter((r) => r.status === 'rejected');
-    expect(fallidas).toHaveLength(0);
+    // Se asierta sobre los SQLSTATE, no sobre el conteo: cuando esto falla, el
+    // mensaje dice "40P01 deadlock detected" y el diagnóstico es inmediato. Un
+    // toHaveLength(0) sólo diría "esperaba 0, recibí 100" y a investigar.
+    const errores = resultados.flatMap((r) =>
+      r.status === 'rejected' ? [{ code: r.reason.code, message: r.reason.message }] : [],
+    );
+    expect(errores).toEqual([]);
 
     const { rows } = await pool.query('SELECT SUM(balance) AS total FROM wallet.wallets');
     expect(rows[0].total).toBe('20000.0000');
