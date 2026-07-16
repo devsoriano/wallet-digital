@@ -23,7 +23,7 @@
     "postman:run": "newman run postman/fintech.postman_collection.json -e postman/fintech.postman_environment.json",
     "start:wallet": "node dist/apps/wallet-service/src/main.js",
     "start:credit": "node dist/apps/credit-service/src/main.js",
-    "up": "docker compose up -d --build && npm run wait",
+    "up": "npm run setup && docker compose up -d --build && npm run wait",
     "down": "docker compose down",
     "wait": "until curl -sf http://localhost:3000/docs -o /dev/null; do sleep 2; done && echo 'stack listo en http://localhost:3000/docs'",
     "logs": "docker compose logs -f",
@@ -32,7 +32,8 @@
     "dev:up": "npm run db:up && npm run dev:build && (npm run start:auth & npm run start:wallet & npm run start:credit & npm run start:gw & sleep 12)",
     "dev:down": "pkill -f 'dist/apps' || true",
     "test:unit": "jest --selectProjects unit",
-    "test:cov": "jest --selectProjects unit --coverage"
+    "test:cov": "jest --selectProjects unit --coverage",
+    "setup": "node scripts/setup-env.js"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.24",

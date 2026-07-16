@@ -10,9 +10,19 @@ Requiere Docker. Nada más — ni Node, ni PostgreSQL, ni nada instalado en la
 máquina.
 
 ```bash
-cp .env.example .env     # pon un JWT_SECRET: openssl rand -hex 32
+npm run setup        # genera el .env con secretos aleatorios
 docker compose up -d
 ```
+
+`npm run setup` existe porque «copia el ejemplo y acuérdate de cambiar el
+secreto» es una instrucción que nadie sigue: el aviso va en la misma línea del
+comando, así que copiar y pegar el bloque se lo salta. Aquí el camino fácil es
+también el correcto.
+
+Si prefieres hacerlo a mano, `cp .env.example .env` y genera los valores con
+`openssl rand -hex 32`. Los servicios **se niegan a arrancar** con los valores de
+ejemplo: firmar tokens con un secreto publicado en el repositorio es peor que no
+arrancar.
 
 Eso levanta los **8 contenedores**: los 4 microservicios, PostgreSQL, Redis,
 RabbitMQ y Adminer. Cuando `http://localhost:3000/docs` responde, el sistema

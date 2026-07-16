@@ -2,10 +2,13 @@ import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { WALLET_QUEUE } from '@app/contracts';
-import { RpcErrorFilter } from '@app/common';
+import { RpcErrorFilter, validarEntorno } from '@app/common';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
+  // Antes de nada: arrancar con un secreto de ejemplo es peor que no arrancar.
+  validarEntorno();
+
   // App híbrida: escucha rabbit y además expone /health en un puerto interno.
   //
   // El puerto NO se publica en docker-compose, así que sigue sin ser accesible

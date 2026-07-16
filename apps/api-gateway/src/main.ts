@@ -2,10 +2,12 @@ import { Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
-import { RpcToHttpFilter } from '@app/common';
+import { RpcToHttpFilter, validarEntorno } from '@app/common';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
+  validarEntorno();
+
   const app = await NestFactory.create(AppModule);
 
   app.use(helmet());
