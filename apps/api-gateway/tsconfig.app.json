@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "declaration": false,
+    // outDir compartido en la raíz: al incluir libs/ el rootDir común sube al
+    // repo, así que la salida es dist/apps/<app>/src/main.js y dist/libs/*.
+    // Predecible, que es lo que necesita el Dockerfile.
+    "outDir": "../../dist"
+  },
+  "include": ["src/**/*", "../../libs/**/*"],
+  "exclude": ["node_modules", "dist", "**/*spec.ts"]
+}

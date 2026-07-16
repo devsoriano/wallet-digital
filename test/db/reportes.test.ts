@@ -7,6 +7,8 @@ import { Pool } from 'pg';
  * ejecutará de verdad. Si un reporte necesitara un permiso que ese rol no
  * tiene, estos tests fallan aquí y no en producción.
  */
+import { restaurarSeed } from './helpers';
+
 const pool = new Pool({
   host: 'localhost',
   port: 5432,
@@ -18,6 +20,7 @@ const pool = new Pool({
   statement_timeout: 10000,
 });
 
+beforeAll(restaurarSeed);
 afterAll(() => pool.end());
 
 const sql = (archivo: string) => readFileSync(join('db', 'queries', archivo), 'utf8');

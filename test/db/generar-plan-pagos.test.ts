@@ -1,7 +1,7 @@
-import { pool, limpiarYCerrar, U1 } from './helpers';
+import { pool, U1 } from './helpers';
 
 beforeEach(() => pool.query('TRUNCATE credit.credit_applications RESTART IDENTITY CASCADE'));
-afterAll(limpiarYCerrar);
+afterAll(() => pool.end());
 
 async function crearCredito(
   monto: string,

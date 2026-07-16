@@ -1,5 +1,6 @@
-import { pool } from './helpers';
+import { pool, restaurarSeed } from './helpers';
 
+beforeAll(restaurarSeed);
 afterAll(() => pool.end());
 
 /**
@@ -10,9 +11,9 @@ afterAll(() => pool.end());
  * 8 estados de crédito y ningún pago, y todo "funcionaba" igual: las tablas
  * tenían filas, nada fallaba, y el dashboard salía mutilado sin avisar.
  *
- * Nota: corren contra la base recién levantada. Los tests que hacen TRUNCATE
- * (procesar-transaccion, trigger-fondos) vacían wallet, así que este archivo
- * sólo asierta sobre lo que ellos no tocan.
+ * El beforeAll restaura el seed en vez de confiar en cómo lo dejó la suite
+ * anterior: otras suites truncan wallet, y los e2e registran usuarios reales
+ * por la API.
  */
 describe('seed', () => {
   test('hay usuarios con los tres roles', async () => {

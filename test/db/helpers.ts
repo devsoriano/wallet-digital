@@ -25,19 +25,18 @@ export const pool = new Pool({
   connectionTimeoutMillis: 5000,
 });
 
+/** Vacía wallet por completo. Para las suites que crean sus propios datos. */
 export async function resetDb(): Promise<void> {
   await pool.query('TRUNCATE wallet.transactions, wallet.wallets RESTART IDENTITY CASCADE');
 }
 
 /**
- * Deja la base como recién levantada: trunca todo y vuelve a correr el seed.
+ * Trunca todo y vuelve a correr el seed.
  *
- * Toda suite que trunque tablas debe llamarla en afterAll. Sin esto, los tests
- * que leen el seed (seed.test.ts, reportes.test.ts) pasan o fallan según el
- * orden en que jest decida correr los archivos — y ese orden no es un contrato,
- * cambia al renombrar un archivo o al variar los tiempos en CI.
- *
- * El que ensucia, limpia. Así cada suite es independiente del resto.
+ * La llama en beforeAll la suite que NECESITA el seed, no la que lo rompe.
+ * Invertir la responsabilidad es lo que hace que el orden de los archivos deje
+ * de importar: quien depende de unos datos se los garantiza él mismo, en vez de
+ * confiar en que la suite anterior limpiara bien.
  */
 export async function restaurarSeed(): Promise<void> {
   await pool.query(`
@@ -50,11 +49,7 @@ export async function restaurarSeed(): Promise<void> {
   await pool.query(readFileSync(join('db', 'init', '09-seed.sql'), 'utf8'));
 }
 
-/** Restaura el seed y cierra el pool. Para el afterAll de las suites destructivas. */
-export async function limpiarYCerrar(): Promise<void> {
-  await restaurarSeed();
-  await pool.end();
-}
+
 
 export async function crearWallet(userId: string, balance: string): Promise<number> {
   const { rows } = await pool.query<{ id: number }>(

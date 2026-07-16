@@ -6,9 +6,35 @@
     "moduleResolution": "node",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "strict": true,
     "skipLibCheck": true,
-    "types": ["jest", "node"]
+    "declaration": true,
+    "removeComments": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+
+    // NestJS lee la metadata de tipos que emite el compilador para resolver la
+    // inyección de dependencias. Sin estas dos, la DI no funciona y
+    // class-validator no ve los tipos de los DTOs.
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+
+    "strict": true,
+    // Los repositorios devuelven filas de postgres, que son objetos planos sin
+    // firma de índice. strictPropertyInitialization pelea con los DTOs de
+    // class-validator, que se inicializan por el ValidationPipe y no en el
+    // constructor.
+    "strictPropertyInitialization": false,
+
+    "paths": {
+      "@app/contracts": ["libs/contracts/src"],
+      "@app/contracts/*": ["libs/contracts/src/*"],
+      "@app/database": ["libs/database/src"],
+      "@app/database/*": ["libs/database/src/*"],
+      "@app/common": ["libs/common/src"],
+      "@app/common/*": ["libs/common/src/*"]
+    }
   },
-  "include": ["test/**/*", "apps/**/*", "libs/**/*"]
+  "include": ["apps/**/*", "libs/**/*", "test/**/*"],
+  "exclude": ["node_modules", "dist"]
 }
