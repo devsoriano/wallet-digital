@@ -1,19 +1,20 @@
 {
   "name": "arquitectura-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs",
-    "test": "test"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
+  "description": "Wallet digital y sistema de crédito — prueba técnica backend",
   "license": "ISC",
   "type": "commonjs",
+  "scripts": {
+    "db:up": "docker compose up -d && npm run db:wait",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d && npm run db:wait",
+    "db:wait": "until docker compose exec -T postgres pg_isready -U postgres -d fintech >/dev/null 2>&1; do sleep 1; done && echo 'postgres listo'",
+    "db:psql": "docker compose exec postgres psql -U postgres -d fintech",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:verbose": "jest --verbose",
+    "test:db": "jest test/db"
+  },
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^26.1.1",
