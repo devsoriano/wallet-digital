@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Post } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
-import { Throttle } from '@nestjs/throttler';
+import { SkipThrottle, Throttle } from '@nestjs/throttler';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -21,8 +21,13 @@ import {
 } from '@app/contracts';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Public } from '../common/decorators/public.decorator';
+import { SoloLimiteGlobal } from '../common/decorators/throttle-global.decorator';
 
 @ApiTags('auth')
+// Por defecto sólo el límite general. Los throttlers de 5 intentos/15min
+// declarados en forRoot se aplicarían si no, a TODA ruta de este controlador:
+// el registro quedaba capado a 5 usuarios cada cuarto de hora por IP.
+@SoloLimiteGlobal()
 @Controller('auth')
 export class AuthController {
   constructor(@Inject(AUTH_SERVICE) private readonly auth: ClientProxy) {}
@@ -40,6 +45,8 @@ export class AuthController {
   @Public()
   @Post('login')
   @HttpCode(HttpStatus.OK)
+  // Revierte el skip de la clase: el login SÍ lleva los dos límites estrictos.
+  @SkipThrottle({ 'login-ip': false, 'login-email': false })
   // Dos límites sobre la misma petición: 5 intentos por IP y 5 por cuenta, en
   // 15 minutos. Basta que uno se agote. El de cuenta es el que frena el
   // credential stuffing distribuido, donde cada intento llega de otra IP.

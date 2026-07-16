@@ -108,11 +108,57 @@ pm.test("descuenta el monto", () => pm.expect(pm.response.json().type).to.eql("w
 pm.test("201 Created", () => pm.response.to.have.status(201));
 pm.test("sale de la wallet origen", () => pm.expect(pm.response.json().type).to.eql("transfer_out"));
 `,
+  'POST /credits/applications': `
+pm.test("201 Created", () => pm.response.to.have.status(201));
+pm.test("nace pendiente de revision", () => pm.expect(pm.response.json().status).to.eql("pending"));
+pm.environment.set("creditId", pm.response.json().id);
+`,
+  'GET /credits/applications': `
+pm.test("200 OK", () => pm.response.to.have.status(200));
+`,
+  'GET /credits/applications/pending': `
+// La cola de revisión es sólo para analystas. Con el usuario normal de esta
+// colección el 403 es la respuesta correcta, no un fallo.
+pm.test("403 para un usuario normal (correcto)", () => pm.response.to.have.status(403));
+`,
+  'PATCH /credits/applications/:id/approve': `
+pm.test("403 para un usuario normal: nadie se aprueba su propio credito", () => {
+  pm.response.to.have.status(403);
+});
+`,
+  'PATCH /credits/applications/:id/reject': `
+pm.test("403 para un usuario normal (correcto)", () => pm.response.to.have.status(403));
+`,
+  'GET /credits/applications/:id': `
+pm.test("200 OK", () => pm.response.to.have.status(200));
+`,
+  'GET /credits/:id/installments': `
+// Sin aprobar todavia no hay plan de cuotas: la lista viene vacia.
+pm.test("200 OK", () => pm.response.to.have.status(200));
+`,
+  'GET /reports/balance-por-usuario': `
+pm.test("403 para un usuario normal: los reportes cruzan datos de todos", () => {
+  pm.response.to.have.status(403);
+});
+`,
+  'GET /reports/transacciones-mensuales': `
+pm.test("403 para un usuario normal (correcto)", () => pm.response.to.have.status(403));
+`,
+  'GET /reports/dashboard-creditos': `
+pm.test("403 para un usuario normal (correcto)", () => pm.response.to.have.status(403));
+`,
+  'GET /reports/comportamiento-crediticio': `
+pm.test("403 para un usuario normal (correcto)", () => pm.response.to.have.status(403));
+`,
 };
 
 /** Cuerpos de ejemplo por endpoint. */
 const CUERPOS = {
   'POST /wallets': { currency: 'USD' },
+  'POST /credits/applications': { amount: '5000.00', termMonths: 12, purpose: 'libre inversión' },
+  'PATCH /credits/applications/:id/approve': { interestRate: '0.0250' },
+  'PATCH /credits/applications/:id/reject': { reason: 'Score crediticio insuficiente' },
+  'POST /credits/:id/payments': { walletId: '{{walletId}}' },
   'POST /transactions/deposit': { walletId: '{{walletId}}', amount: '500.00', description: 'Depósito de prueba' },
   'POST /transactions/withdraw': { walletId: '{{walletId}}', amount: '100.00', description: 'Retiro de prueba' },
   'POST /transactions/transfer': {
@@ -227,9 +273,13 @@ converter.convert(
 
         // Y rellena los path params con el literal "string", así que
         // /wallets/:id/balance se convierte en /wallets/string/balance. Se
-        // sustituye por la variable que el test de creación deja puesta.
+        // sustituye por la variable correcta según el recurso: el :id de
+        // /credits no es el mismo que el de /wallets, y mapearlos todos a
+        // walletId hacía que las peticiones de crédito devolvieran 404.
+        const raiz = (item.request.url.path ?? [])[0];
+        const variable = raiz === 'credits' ? '{{creditId}}' : '{{walletId}}';
         item.request.url.path = (item.request.url.path ?? []).map((seg) =>
-          seg === ':id' || seg === 'string' ? '{{walletId}}' : seg,
+          seg === ':id' || seg === 'string' ? variable : seg,
         );
         const qs = (item.request.url.query ?? [])
           .map((q) => `${q.key}=${q.value}`)
@@ -300,7 +350,7 @@ converter.convert(
 
       // Las operaciones con dinero llevan una llave nueva en cada envío: si se
       // dejara fija, el segundo depósito legítimo devolvería el primero.
-      if (nombre.startsWith('POST /transactions/')) {
+      if (nombre.startsWith('POST /transactions/') || nombre === 'POST /credits/:id/payments') {
         const script =
           nombre === 'POST /transactions/transfer'
             ? PRE_REQUEST_TRANSFER
@@ -339,6 +389,7 @@ converter.convert(
         { key: 'walletDestinoId', value: '', enabled: true },
         { key: 'lastIdempotencyKey', value: '', enabled: true },
         { key: 'lastTxId', value: '', enabled: true },
+        { key: 'creditId', value: '', enabled: true },
       ],
       _postman_variable_scope: 'environment',
     };

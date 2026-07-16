@@ -59,9 +59,42 @@ base no está arriba: `npm run db:up`.
 | Ejercicio | Dónde |
 |---|---|
 | **1** — Modelado | `db/init/0[1-4]*.sql` · [docs/ER.md](docs/ER.md) · [docs/decisiones.md](docs/decisiones.md) |
-| **2** — Consultas avanzadas | `db/queries/*.sql` |
+| **2** — Consultas avanzadas | `db/queries/*.sql` + endpoints `/reports/*` |
 | **3** — Funciones y triggers | `db/init/05-functions.sql` · `db/init/06-triggers.sql` |
 | **4** — API REST | `apps/*` · Swagger en `/docs` · [postman/](postman/) |
+
+## El flujo completo
+
+```bash
+# 1. Registro y wallet
+POST /auth/register            -> tokens
+POST /wallets                  -> wallet con saldo 0
+
+# 2. Crédito
+POST  /credits/applications                 -> pending
+PATCH /credits/applications/:id/approve     -> [analyst] aprueba, genera cuotas
+                                               y desembolsa a la wallet
+GET   /wallets/:id/balance                  -> 5000.0000
+
+# 3. Pago
+GET  /credits/:id/installments   -> 12 cuotas, sistema francés
+POST /credits/:id/payments       -> cobra de la wallet y marca la cuota
+```
+
+Aprobar cruza dos servicios: `credit-service` decide y `wallet-service` mueve el
+dinero. Es una **saga**, no una transacción distribuida — cada servicio abre su
+propia conexión a PostgreSQL, así que no hay un `BEGIN` que cubra a los dos. Si
+el desembolso falla, la aprobación **no se revierte**: queda en
+`approved_pending_disbursement` y se reintenta. Aprobar es una decisión de
+negocio ya tomada; desembolsar es mecánica reintentable.
+
+Para probar los endpoints de analista, promueve tu usuario:
+
+```sql
+UPDATE auth.users SET role = 'analyst' WHERE email = 'tu@correo.test';
+```
+
+Y vuelve a hacer login: el rol viaja dentro del JWT.
 
 ## Arquitectura
 
@@ -111,7 +144,7 @@ SELECT * FROM wallet.reconciliar();
 
 ## Estado
 
-**95 tests** en verde: 54 de la capa de datos, 41 e2e contra el stack real.
+**124 tests** en verde: 54 de la capa de datos, 70 e2e contra el stack real.
 
 - [x] Esquema, roles y aislamiento por `GRANT`
 - [x] Las 3 funciones del Ejercicio 3 + trigger + reconciliación
@@ -119,6 +152,7 @@ SELECT * FROM wallet.reconciliar();
 - [x] Los 4 reportes del Ejercicio 2
 - [x] ER y decisiones de diseño
 - [x] auth-service + gateway: JWT, roles, rate limiting en Redis
-- [x] Swagger y colección Postman
+- [x] Swagger y colección Postman (26 peticiones, 37 aserciones, verificada con newman)
 - [x] wallet-service: wallets, depósitos, retiros, transferencias e idempotencia
-- [ ] credit-service (saga de desembolso)
+- [x] credit-service: solicitud, aprobación por rol, saga de desembolso, pago de cuotas
+- [x] Los 4 reportes expuestos bajo rol analyst/admin

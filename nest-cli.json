@@ -62,6 +62,15 @@
       "compilerOptions": {
         "tsConfigPath": "apps/wallet-service/tsconfig.app.json"
       }
+    },
+    "credit-service": {
+      "type": "application",
+      "root": "apps/credit-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/credit-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/credit-service/tsconfig.app.json"
+      }
     }
   }
 }

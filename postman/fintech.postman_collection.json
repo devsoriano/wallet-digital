@@ -1,7 +1,7 @@
 {
   "item": [
     {
-      "id": "83b1cc7c-636c-427c-92ff-d1cbe3708763",
+      "id": "33459d7c-f942-4561-91e0-925e5de2c75c",
       "name": "auth",
       "description": {
         "content": "",
@@ -9,7 +9,7 @@
       },
       "item": [
         {
-          "id": "c29addef-7953-4c98-9a91-a6c296e3ca3a",
+          "id": "4819ef69-e407-4c94-ab0c-098b1a1fc8cc",
           "name": "Registra un usuario y devuelve sus tokens",
           "request": {
             "name": "Registra un usuario y devuelve sus tokens",
@@ -48,7 +48,7 @@
           },
           "response": [
             {
-              "id": "b0d8db3c-c7dd-4b9c-a0cf-cfb70b7fbda1",
+              "id": "14b986f9-bdfd-415d-94ee-0a818f5f67b7",
               "name": "Usuario creado",
               "originalRequest": {
                 "url": {
@@ -86,7 +86,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "2c3d65d8-ca5e-44a9-bab3-569c5334268a",
+              "id": "169da319-406e-4ec5-89e5-31c6dc3bcfd9",
               "name": "Datos inválidos",
               "originalRequest": {
                 "url": {
@@ -124,7 +124,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "ebf22f3c-0faf-46fc-bb68-0b0a64397f03",
+              "id": "6a80ecd5-f6fd-4ac1-af07-b1ad65f0bc46",
               "name": "El email o documento ya existe",
               "originalRequest": {
                 "url": {
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "2cc7dc4d-4975-489d-a289-c790495c81cf",
+          "id": "836f7131-70db-4f0b-8c7e-f42cdcbb7e11",
           "name": "Autentica y devuelve tokens",
           "request": {
             "name": "Autentica y devuelve tokens",
@@ -242,7 +242,7 @@
           },
           "response": [
             {
-              "id": "025cf89d-f644-4306-9bd6-8b26ce9eab4e",
+              "id": "4fcb8ded-3ef7-4dcf-9d52-5e4f7d6150f5",
               "name": "Autenticado",
               "originalRequest": {
                 "url": {
@@ -280,7 +280,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "a81c5e82-e19d-4ea0-95aa-b364183de590",
+              "id": "b315ec22-c521-4bd0-a716-a71ad4ff4b01",
               "name": "Credenciales inválidas",
               "originalRequest": {
                 "url": {
@@ -318,7 +318,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "cfd15f59-2e1f-438e-8346-a0913cae36f1",
+              "id": "e5097b6d-1f18-428f-a251-173ee37780dd",
               "name": "Demasiados intentos",
               "originalRequest": {
                 "url": {
@@ -378,7 +378,7 @@
           }
         },
         {
-          "id": "3fccec2d-7481-47cd-a488-91660f650e35",
+          "id": "70f3efd1-646f-40ba-9ed3-7ecba0c9491f",
           "name": "Rota el refresh token y emite un access nuevo",
           "request": {
             "name": "Rota el refresh token y emite un access nuevo",
@@ -417,7 +417,7 @@
           },
           "response": [
             {
-              "id": "fe72f243-5249-45ec-8f6d-f3b97708c093",
+              "id": "c628eafc-39f4-4206-9cfb-dc97f097223a",
               "name": "Refresh token inválido o expirado",
               "originalRequest": {
                 "url": {
@@ -478,7 +478,7 @@
           }
         },
         {
-          "id": "cdfe02ef-cdac-4b2f-a8c3-3bfb7dec3f12",
+          "id": "7139fafb-ae0a-437e-a657-c3937c7958a3",
           "name": "Devuelve el usuario del token",
           "request": {
             "name": "Devuelve el usuario del token",
@@ -499,7 +499,7 @@
           },
           "response": [
             {
-              "id": "fc43aaa7-905b-4eb8-ad08-4c08023bc3cc",
+              "id": "d7859506-4ca2-462d-9994-4096f966e11b",
               "name": "Falta el token o no es válido",
               "originalRequest": {
                 "url": {
@@ -558,7 +558,7 @@
           }
         },
         {
-          "id": "98514047-a98e-4f86-9c8b-db3178fa5ed5",
+          "id": "800d66da-21a6-4395-9d76-9647fb873aeb",
           "name": "Revoca todos los refresh tokens del usuario",
           "request": {
             "name": "Revoca todos los refresh tokens del usuario",
@@ -579,7 +579,7 @@
           },
           "response": [
             {
-              "id": "b4951022-7fe8-47b2-8e28-6869102aab4a",
+              "id": "dc42c607-515c-4faa-a732-d31b8eac068b",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -637,7 +637,7 @@
       "event": []
     },
     {
-      "id": "33cc16ab-f31f-41a1-b62f-ee8074113e53",
+      "id": "daa3e5d0-85ea-4b7c-baa9-9461c560c9a2",
       "name": "wallets",
       "description": {
         "content": "",
@@ -645,7 +645,7 @@
       },
       "item": [
         {
-          "id": "46e86826-06e0-4b48-b037-ad3ddac260b6",
+          "id": "e62b2df6-f164-4b79-9668-1cf0fb3cedb7",
           "name": "Crea una wallet para el usuario autenticado",
           "request": {
             "name": "Crea una wallet para el usuario autenticado",
@@ -680,7 +680,7 @@
           },
           "response": [
             {
-              "id": "6adeaae4-4490-4dc3-917d-e1f817e0fc69",
+              "id": "7517f3cc-7c19-4742-a63e-584049e2b062",
               "name": "Wallet creada",
               "originalRequest": {
                 "url": {
@@ -727,7 +727,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "d037c7a3-52ee-480e-876b-b3d3ff4728ed",
+              "id": "a35daacb-dd34-4d56-b091-9cd21fee3271",
               "name": "Ya existe una wallet en esa moneda",
               "originalRequest": {
                 "url": {
@@ -795,7 +795,7 @@
           }
         },
         {
-          "id": "0203ed21-a743-4dc1-b0d4-9d3db7ee0101",
+          "id": "816dd943-cb2c-4101-adfc-b4012b8a19b1",
           "name": "Lista las wallets del usuario autenticado",
           "request": {
             "name": "Lista las wallets del usuario autenticado",
@@ -815,7 +815,7 @@
           },
           "response": [
             {
-              "id": "39b6d0eb-da0c-4b9b-b234-c278af4076c0",
+              "id": "19639cdc-d9ca-4013-bbe0-834c98392b99",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -870,7 +870,7 @@
           }
         },
         {
-          "id": "7da83b60-52af-4de8-9b99-fed84da94afc",
+          "id": "6518e422-9ec7-4e2c-b633-5820dc93e083",
           "name": "Consulta el saldo de una wallet propia",
           "request": {
             "name": "Consulta el saldo de una wallet propia",
@@ -900,7 +900,7 @@
           },
           "response": [
             {
-              "id": "7e408698-d967-4861-b068-840320a6303c",
+              "id": "587b5fc7-d177-425f-b453-cc7054addfac",
               "name": "No existe o no es tuya",
               "originalRequest": {
                 "url": {
@@ -966,7 +966,7 @@
           }
         },
         {
-          "id": "3c19d1e3-6515-44c1-ac3e-72cd13e75a92",
+          "id": "b97705a6-de52-4511-834f-e20ba1a4193a",
           "name": "Historial de movimientos, del más reciente al más antiguo",
           "request": {
             "name": "Historial de movimientos, del más reciente al más antiguo",
@@ -1007,7 +1007,7 @@
           },
           "response": [
             {
-              "id": "6b9b091a-c3c7-48cf-b65b-fb0cf574ff4d",
+              "id": "af6e1560-84de-4695-b637-41499f772843",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1087,7 +1087,7 @@
       "event": []
     },
     {
-      "id": "eebe8301-4c43-4541-b28e-94b28bd8c091",
+      "id": "dc29054e-2dc0-46cf-89f1-65037879570e",
       "name": "transactions",
       "description": {
         "content": "",
@@ -1095,7 +1095,7 @@
       },
       "item": [
         {
-          "id": "9ce005fc-f149-4e93-972d-016d005ec5c9",
+          "id": "293ecdbf-d588-4c3d-8599-cc07fe16762c",
           "name": "Deposita en una wallet propia",
           "request": {
             "name": "Deposita en una wallet propia",
@@ -1137,7 +1137,7 @@
           },
           "response": [
             {
-              "id": "cfdd16b3-c99d-4c50-b6a2-b4c0a20c9e7c",
+              "id": "d69cfd05-ae9c-4f10-b957-0d0d97e57591",
               "name": "Depósito realizado",
               "originalRequest": {
                 "url": {
@@ -1170,7 +1170,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"73348563-2053-da00-044c-779783ce0dd7\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"4790294f-483b-c64d-246d-10000a714c63\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1191,7 +1191,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "2870f548-1110-4213-8598-9b4b94eab758",
+              "id": "50cf944a-9591-424e-be08-d44ce4a43f4b",
               "name": "Datos inválidos o falta Idempotency-Key",
               "originalRequest": {
                 "url": {
@@ -1224,7 +1224,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"73348563-2053-da00-044c-779783ce0dd7\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"4790294f-483b-c64d-246d-10000a714c63\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1274,7 +1274,7 @@
           }
         },
         {
-          "id": "2feb8d37-2db7-46e4-8cf1-2b81ea7b490e",
+          "id": "1186bbdf-d671-4131-beae-bb20654a4cab",
           "name": "Retira de una wallet propia",
           "request": {
             "name": "Retira de una wallet propia",
@@ -1316,7 +1316,7 @@
           },
           "response": [
             {
-              "id": "f75b2551-ecbb-4d3d-afa0-a4ff75f202b8",
+              "id": "43de3d60-20f6-42c0-860c-06fca0ed536f",
               "name": "Fondos insuficientes",
               "originalRequest": {
                 "url": {
@@ -1349,7 +1349,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"e49ed05d-3f0a-aaa2-06ad-5d8be759ba92\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"63f7e422-db2e-d68a-d701-5eed73e98c2a\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1396,7 +1396,7 @@
           }
         },
         {
-          "id": "a01a8df7-07b1-40a0-a9fb-de5e4ceeb3a7",
+          "id": "acc0c8c0-79cd-4519-946d-cc78b3c4bf4a",
           "name": "Transfiere entre wallets",
           "request": {
             "name": "Transfiere entre wallets",
@@ -1438,7 +1438,7 @@
           },
           "response": [
             {
-              "id": "2a0ebba2-dd28-4a54-a1f2-f11b344a73f1",
+              "id": "5171883d-0939-4c54-b22b-bdd6463cd678",
               "name": "La wallet origen o destino no existe",
               "originalRequest": {
                 "url": {
@@ -1471,7 +1471,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"3febccae-def0-79ee-8c3a-b13ac4541ce8\",\n  \"toWalletId\": \"08434781-42e4-a1d5-b622-a14ec208d4cb\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"b87c9798-76f1-2ac6-df88-4e79f7d33af0\",\n  \"toWalletId\": \"8a8c13c2-e898-224a-4312-aadb16e8ec3c\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1492,7 +1492,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "ce9f40f3-2c52-41c3-b392-e41e5cf94224",
+              "id": "1a729069-8ad3-44f8-ab9c-dfc917893445",
               "name": "Fondos insuficientes",
               "originalRequest": {
                 "url": {
@@ -1525,7 +1525,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"3febccae-def0-79ee-8c3a-b13ac4541ce8\",\n  \"toWalletId\": \"08434781-42e4-a1d5-b622-a14ec208d4cb\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"b87c9798-76f1-2ac6-df88-4e79f7d33af0\",\n  \"toWalletId\": \"8a8c13c2-e898-224a-4312-aadb16e8ec3c\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1601,6 +1601,1276 @@
         }
       ],
       "event": []
+    },
+    {
+      "id": "db1e5cf3-e1f5-4624-9277-3d25d31ef457",
+      "name": "credits",
+      "description": {
+        "content": "",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "b5fb986f-76fe-4077-b6ac-5305b4634c8a",
+          "name": "Solicita un crédito",
+          "request": {
+            "name": "Solicita un crédito",
+            "description": {},
+            "url": {
+              "path": [
+                "credits",
+                "applications"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/credits/applications"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": \"5000.00\",\n  \"termMonths\": 12,\n  \"purpose\": \"libre inversión\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "4a1cf16d-0d98-491f-b738-c715e999eea7",
+              "name": "Solicitud creada, queda pendiente de revisión",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"5000.00\",\n  \"termMonths\": 12,\n  \"purpose\": \"libre inversión\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"nace pendiente de revision\", () => pm.expect(pm.response.json().status).to.eql(\"pending\"));",
+                  "pm.environment.set(\"creditId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "50ebf90e-66d9-4207-a8d2-bff9f044c811",
+          "name": "Lista mis solicitudes",
+          "request": {
+            "name": "Lista mis solicitudes",
+            "description": {},
+            "url": {
+              "path": [
+                "credits",
+                "applications"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/credits/applications"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "839ed127-51cb-4dd2-9772-8295ef81309c",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "09604680-9e4f-43f9-b881-407678755060",
+          "name": "Cola de solicitudes por revisar",
+          "request": {
+            "name": "Cola de solicitudes por revisar",
+            "description": {},
+            "url": {
+              "path": [
+                "credits",
+                "applications",
+                "pending"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/credits/applications/pending"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "dd9e11dd-6fc3-4755-8e8e-33fb710a42d2",
+              "name": "Requiere rol analyst o admin",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    "pending"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// La cola de revisión es sólo para analystas. Con el usuario normal de esta",
+                  "// colección el 403 es la respuesta correcta, no un fallo.",
+                  "pm.test(\"403 para un usuario normal (correcto)\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "50da2795-4f38-47f7-b203-8c13ea7a809d",
+          "name": "Detalle de una solicitud",
+          "request": {
+            "name": "Detalle de una solicitud",
+            "description": {},
+            "url": {
+              "path": [
+                "credits",
+                "applications",
+                "{{creditId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "string",
+                  "key": "id",
+                  "description": "(Required) "
+                }
+              ],
+              "raw": "{{baseUrl}}/credits/applications/{{creditId}}"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "a72afe39-e805-4023-8f8a-a0034308c1f7",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "d54c65f5-64b1-4497-9f4c-f99c7b2be417",
+          "name": "Aprueba un crédito, genera su plan de cuotas y desembolsa a la wallet",
+          "request": {
+            "name": "Aprueba un crédito, genera su plan de cuotas y desembolsa a la wallet",
+            "description": {
+              "content": "Aprobar y generar el plan van en una transacción. El desembolso cruza a wallet-service, así que es una saga: si falla, el crédito queda en approved_pending_disbursement y se reintenta — la aprobación no se revierte.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "credits",
+                "applications",
+                "{{creditId}}",
+                "approve"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "string",
+                  "key": "id",
+                  "description": "(Required) "
+                }
+              ],
+              "raw": "{{baseUrl}}/credits/applications/{{creditId}}/approve"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"interestRate\": \"0.0250\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "3d0ab8f4-1017-4682-b8f5-5a59bb09f1bd",
+              "name": "Aprobado y desembolsado",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "approve"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"interestRate\": \"0.0250\",\n  \"approvedAmount\": \"4500.00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "9590513c-16f6-4e63-967d-5d0b7892a8b0",
+              "name": "Requiere rol analyst o admin",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "approve"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"interestRate\": \"0.0250\",\n  \"approvedAmount\": \"4500.00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "1fd6ab7b-3af7-4f6f-8158-ddd1c287f094",
+              "name": "El crédito no está pendiente",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "approve"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"interestRate\": \"0.0250\",\n  \"approvedAmount\": \"4500.00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403 para un usuario normal: nadie se aprueba su propio credito\", () => {",
+                  "  pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "896ee13d-c0bb-49c7-867b-df49d5787d92",
+          "name": "Rechaza un crédito",
+          "request": {
+            "name": "Rechaza un crédito",
+            "description": {},
+            "url": {
+              "path": [
+                "credits",
+                "applications",
+                "{{creditId}}",
+                "reject"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "string",
+                  "key": "id",
+                  "description": "(Required) "
+                }
+              ],
+              "raw": "{{baseUrl}}/credits/applications/{{creditId}}/reject"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Score crediticio insuficiente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "7f14b309-9ad8-4c6f-b114-cfb53adb32e5",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "reject"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Score crediticio insuficiente\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403 para un usuario normal (correcto)\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "c27a259e-99fc-4c48-9a17-1a8d495d210d",
+          "name": "Plan de pagos del crédito",
+          "request": {
+            "name": "Plan de pagos del crédito",
+            "description": {},
+            "url": {
+              "path": [
+                "credits",
+                "{{creditId}}",
+                "installments"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "string",
+                  "key": "id",
+                  "description": "(Required) "
+                }
+              ],
+              "raw": "{{baseUrl}}/credits/{{creditId}}/installments"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "a430e864-7535-4a77-ac5a-a8b8ce7e4d58",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "installments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Sin aprobar todavia no hay plan de cuotas: la lista viene vacia.",
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "e0424aa6-c7d4-43c2-ba77-352241687000",
+          "name": "Paga una cuota desde una wallet propia",
+          "request": {
+            "name": "Paga una cuota desde una wallet propia",
+            "description": {
+              "content": "Cobra primero y marca la cuota después: al revés, un cobro fallido dejaría una cuota saldada que nadie pagó.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "credits",
+                "{{creditId}}",
+                "payments"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "string",
+                  "key": "id",
+                  "description": "(Required) "
+                }
+              ],
+              "raw": "{{baseUrl}}/credits/{{creditId}}/payments"
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": "(Required) UUID v4 único por pago. Un reintento no cobra la cuota dos veces.",
+                "key": "Idempotency-Key",
+                "value": "string"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletId\": \"{{walletId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "7d70586d-eeb5-475d-97bb-fff491d0851f",
+              "name": "Fondos insuficientes en la wallet",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "payments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por pago. Un reintento no cobra la cuota dos veces.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"walletId\": \"af080231-73eb-1158-c011-6d0f593ef398\",\n  \"installmentNumber\": 9239.428621863184\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: require(\"uuid\").v4() });"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "c37c1283-7085-483c-8224-a83d675ec563",
+      "name": "reports",
+      "description": {
+        "content": "",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "824bf57c-9975-44f6-977e-ed3660e695d5",
+          "name": "Ejercicio 2.1 — balance por usuario con todas sus wallets",
+          "request": {
+            "name": "Ejercicio 2.1 — balance por usuario con todas sus wallets",
+            "description": {},
+            "url": {
+              "path": [
+                "reports",
+                "balance-por-usuario"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/reports/balance-por-usuario"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "28cd268d-49df-4745-a25c-fb5007e031e4",
+              "name": "Requiere rol analyst o admin",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "balance-por-usuario"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403 para un usuario normal: los reportes cruzan datos de todos\", () => {",
+                  "  pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "9e3ce688-aad9-48da-8c9a-1665fd63fde2",
+          "name": "Ejercicio 2.2 — volumen mensual por tipo y crecimiento contra el mes anterior",
+          "request": {
+            "name": "Ejercicio 2.2 — volumen mensual por tipo y crecimiento contra el mes anterior",
+            "description": {},
+            "url": {
+              "path": [
+                "reports",
+                "transacciones-mensuales"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/reports/transacciones-mensuales"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "b0e14589-68eb-4ad8-9e6b-2b27e661fd2d",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "transacciones-mensuales"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403 para un usuario normal (correcto)\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "2487b988-55f4-4c45-9cbb-fe25f40f1125",
+          "name": "Ejercicio 2.3 — montos por estado y porcentaje de morosidad",
+          "request": {
+            "name": "Ejercicio 2.3 — montos por estado y porcentaje de morosidad",
+            "description": {},
+            "url": {
+              "path": [
+                "reports",
+                "dashboard-creditos"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/reports/dashboard-creditos"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "8f5df73f-a04f-4c9d-be3e-cc7e4e195a26",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "dashboard-creditos"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403 para un usuario normal (correcto)\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "2d38ceda-9585-469f-9fd4-a69224ef3942",
+          "name": "Ejercicio 2.4 — ranking de usuarios por comportamiento de pago",
+          "request": {
+            "name": "Ejercicio 2.4 — ranking de usuarios por comportamiento de pago",
+            "description": {},
+            "url": {
+              "path": [
+                "reports",
+                "comportamiento-crediticio"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/reports/comportamiento-crediticio"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "850a5217-0301-4300-a1db-9841655de04d",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "comportamiento-crediticio"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"403 para un usuario normal (correcto)\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ],
+      "event": []
     }
   ],
   "event": [],
@@ -1612,7 +2882,7 @@
     }
   ],
   "info": {
-    "_postman_id": "4e7392a2-42c1-42d2-8f99-c4b080e760c3",
+    "_postman_id": "f67d15f5-c8ae-486c-b786-ea936a6a994e",
     "name": "Wallet + Crédito",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Generada desde el OpenAPI del gateway con scripts/generate-postman.js.\n\nEl token se captura solo: corre \"Registro\" o \"Login\" y el resto de peticiones ya van autenticadas. No hace falta copiar nada a mano.\n\nRequiere el stack arriba: npm run stack:up"

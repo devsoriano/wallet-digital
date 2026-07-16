@@ -6,10 +6,19 @@ import { PassportModule } from '@nestjs/passport';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
 import Redis from 'ioredis';
-import { AUTH_QUEUE, AUTH_SERVICE, WALLET_QUEUE, WALLET_SERVICE } from '@app/contracts';
+import {
+  AUTH_QUEUE,
+  AUTH_SERVICE,
+  CREDIT_QUEUE,
+  CREDIT_SERVICE,
+  WALLET_QUEUE,
+  WALLET_SERVICE,
+} from '@app/contracts';
 import { AuthController } from './auth/auth.controller';
 import { WalletsController } from './wallet/wallets.controller';
 import { TransactionsController } from './wallet/transactions.controller';
+import { CreditsController } from './credit/credits.controller';
+import { ReportsController } from './reports/reports.controller';
 import { JwtStrategy } from './common/jwt.strategy';
 import { JwtAuthGuard } from './common/guards/jwt.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -47,6 +56,19 @@ import { SmartThrottlerGuard } from './common/guards/throttler.guard';
           },
         }),
       },
+      {
+        name: CREDIT_SERVICE,
+        imports: [ConfigModule],
+        inject: [ConfigService],
+        useFactory: (config: ConfigService) => ({
+          transport: Transport.RMQ,
+          options: {
+            urls: [config.get<string>('RABBITMQ_URL', 'amqp://guest:guest@localhost:5672')],
+            queue: CREDIT_QUEUE,
+            queueOptions: { durable: true },
+          },
+        }),
+      },
     ]),
 
     // Rate limiting en Redis y no en memoria: con el límite en memoria, dos
@@ -72,7 +94,13 @@ import { SmartThrottlerGuard } from './common/guards/throttler.guard';
       }),
     }),
   ],
-  controllers: [AuthController, WalletsController, TransactionsController],
+  controllers: [
+    AuthController,
+    WalletsController,
+    TransactionsController,
+    CreditsController,
+    ReportsController,
+  ],
   providers: [
     JwtStrategy,
     // Orden importa: throttler primero (frena antes de gastar CPU en verificar

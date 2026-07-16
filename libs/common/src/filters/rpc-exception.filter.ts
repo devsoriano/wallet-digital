@@ -87,6 +87,15 @@ export class RpcToHttpFilter implements ExceptionFilter {
       return { status: mapeado.status, message: err.message ?? mapeado.message };
     }
 
+    // SQLSTATE sin mapear: no es una regla de negocio, es un bug nuestro —un
+    // tipo que no cuadra, una columna que falta—. Sale como 500, que es lo
+    // honesto, pero se registra: sin esta línea el bug pasa mudo y sólo se ve
+    // como un 500 sin explicación en el cliente.
+    if (err?.code && /^[A-Z0-9]{5}$/.test(err.code)) {
+      this.logger.error(`SQLSTATE ${err.code} sin mapear: ${err.message}`);
+      return { status: HttpStatus.INTERNAL_SERVER_ERROR, message: 'Error interno del servidor' };
+    }
+
     // Error lanzado con RpcException({status, message}) desde un servicio.
     if (typeof err?.status === 'number' && err?.message) {
       return { status: err.status, message: err.message };

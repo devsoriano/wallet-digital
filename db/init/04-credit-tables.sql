@@ -85,9 +85,14 @@ CREATE TABLE credit.payments (
   credit_id             INTEGER NOT NULL REFERENCES credit.credit_applications(id),
   installment_id        INTEGER REFERENCES credit.installments(id),
   amount                NUMERIC(19,4) NOT NULL,
-  -- Referencia lógica a wallet.transactions.id, sin FK: otro schema, otro
-  -- dueño. La trazabilidad se conserva; el acoplamiento en el motor, no.
-  wallet_transaction_id BIGINT,
+  -- Referencia lógica al public_id de wallet.transactions, sin FK: otro schema,
+  -- otro dueño. La trazabilidad se conserva; el acoplamiento en el motor, no.
+  --
+  -- UUID y no BIGINT: credit-service jamás ve el id interno de wallet —no tiene
+  -- permisos sobre ese schema—, sólo el identificador público. Declararlo BIGINT
+  -- asumía un acceso que la separación por schemas impide, y el INSERT reventaba
+  -- con 22P02 al intentar meter un UUID en un entero.
+  wallet_transaction_id UUID,
   paid_at               TIMESTAMPTZ NOT NULL DEFAULT now(),
 
   CONSTRAINT pago_positivo CHECK (amount > 0)

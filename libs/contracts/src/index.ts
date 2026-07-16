@@ -7,3 +7,6 @@ export * from './wallet/patterns';
 export * from './wallet/types';
 export * from './wallet/dto/create-wallet.dto';
 export * from './wallet/dto/transaction.dto';
+export * from './credit/patterns';
+export * from './credit/types';
+export * from './credit/dto/apply.dto';
