@@ -1,5 +1,26 @@
-*.log
-.env
-coverage/
-dist/
+# Dependencias y build: se regeneran con npm ci y npm run build.
 node_modules/
+dist/
+*.tsbuildinfo
+
+# Secretos. El .env.example SÍ va versionado: documenta qué variables hacen
+# falta sin revelar ninguna.
+.env
+.env.local
+
+# Salidas de herramientas.
+coverage/
+*.log
+npm-debug.log*
+
+# Ruido del sistema operativo.
+.DS_Store
+Thumbs.db
+
+# NOTA: docs/ y postman/ NO se ignoran. Son entregables:
+#   docs/ER.md          el diagrama que pide el Ejercicio 1
+#   docs/decisiones.md  la justificación de diseño que pide el Ejercicio 1
+#   docs/openapi.json   el contrato de la API, versionado a propósito: así un
+#                       cambio que rompa a los clientes se ve en el diff del PR
+#                       en vez de descubrirse cuando alguien lo despliega
+#   postman/            la colección que pide el Ejercicio 4
