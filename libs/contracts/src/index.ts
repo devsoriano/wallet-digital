@@ -3,3 +3,7 @@ export * from './auth/types';
 export * from './auth/dto/register.dto';
 export * from './auth/dto/login.dto';
 export * from './auth/dto/refresh.dto';
+export * from './wallet/patterns';
+export * from './wallet/types';
+export * from './wallet/dto/create-wallet.dto';
+export * from './wallet/dto/transaction.dto';

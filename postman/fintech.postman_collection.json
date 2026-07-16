@@ -1,7 +1,7 @@
 {
   "item": [
     {
-      "id": "4be6a23a-e5b5-469a-8f14-a91512366116",
+      "id": "83b1cc7c-636c-427c-92ff-d1cbe3708763",
       "name": "auth",
       "description": {
         "content": "",
@@ -9,7 +9,7 @@
       },
       "item": [
         {
-          "id": "af9004d9-f458-4022-bdb2-e4d5e31ee5da",
+          "id": "c29addef-7953-4c98-9a91-a6c296e3ca3a",
           "name": "Registra un usuario y devuelve sus tokens",
           "request": {
             "name": "Registra un usuario y devuelve sus tokens",
@@ -48,7 +48,7 @@
           },
           "response": [
             {
-              "id": "4847baf0-a08c-414e-9839-4c9b05e287e9",
+              "id": "b0d8db3c-c7dd-4b9c-a0cf-cfb70b7fbda1",
               "name": "Usuario creado",
               "originalRequest": {
                 "url": {
@@ -86,7 +86,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "675ca2fa-d3eb-447e-8a06-b74bfb4d4ecc",
+              "id": "2c3d65d8-ca5e-44a9-bab3-569c5334268a",
               "name": "Datos inválidos",
               "originalRequest": {
                 "url": {
@@ -124,7 +124,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "eb067e78-98b1-43fc-9427-f7668e62f7b0",
+              "id": "ebf22f3c-0faf-46fc-bb68-0b0a64397f03",
               "name": "El email o documento ya existe",
               "originalRequest": {
                 "url": {
@@ -203,7 +203,7 @@
           }
         },
         {
-          "id": "0904e506-816c-4383-b74d-45953ee6904f",
+          "id": "2cc7dc4d-4975-489d-a289-c790495c81cf",
           "name": "Autentica y devuelve tokens",
           "request": {
             "name": "Autentica y devuelve tokens",
@@ -242,7 +242,7 @@
           },
           "response": [
             {
-              "id": "aacc6e24-3fd8-44ae-8096-4df975f087b2",
+              "id": "025cf89d-f644-4306-9bd6-8b26ce9eab4e",
               "name": "Autenticado",
               "originalRequest": {
                 "url": {
@@ -280,7 +280,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "40f780ce-2fe5-494b-baf6-4490f6f5effc",
+              "id": "a81c5e82-e19d-4ea0-95aa-b364183de590",
               "name": "Credenciales inválidas",
               "originalRequest": {
                 "url": {
@@ -318,7 +318,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "f2a6cc44-1656-49b2-b99e-cf6030a2f206",
+              "id": "cfd15f59-2e1f-438e-8346-a0913cae36f1",
               "name": "Demasiados intentos",
               "originalRequest": {
                 "url": {
@@ -378,7 +378,7 @@
           }
         },
         {
-          "id": "6fdb32f3-7cba-4e9a-be64-d9978375db32",
+          "id": "3fccec2d-7481-47cd-a488-91660f650e35",
           "name": "Rota el refresh token y emite un access nuevo",
           "request": {
             "name": "Rota el refresh token y emite un access nuevo",
@@ -417,7 +417,7 @@
           },
           "response": [
             {
-              "id": "83b96f6d-51d0-4d63-ab07-24b37984c4f1",
+              "id": "fe72f243-5249-45ec-8f6d-f3b97708c093",
               "name": "Refresh token inválido o expirado",
               "originalRequest": {
                 "url": {
@@ -478,7 +478,7 @@
           }
         },
         {
-          "id": "96f89c26-d8b4-43c9-b13f-9c068252f2d8",
+          "id": "cdfe02ef-cdac-4b2f-a8c3-3bfb7dec3f12",
           "name": "Devuelve el usuario del token",
           "request": {
             "name": "Devuelve el usuario del token",
@@ -499,7 +499,7 @@
           },
           "response": [
             {
-              "id": "fc6e3b05-5f96-471f-9909-145a5f977b7c",
+              "id": "fc43aaa7-905b-4eb8-ad08-4c08023bc3cc",
               "name": "Falta el token o no es válido",
               "originalRequest": {
                 "url": {
@@ -558,7 +558,7 @@
           }
         },
         {
-          "id": "12108c17-9203-41d3-a447-baecf23c31ab",
+          "id": "98514047-a98e-4f86-9c8b-db3178fa5ed5",
           "name": "Revoca todos los refresh tokens del usuario",
           "request": {
             "name": "Revoca todos los refresh tokens del usuario",
@@ -579,7 +579,7 @@
           },
           "response": [
             {
-              "id": "0724e2c2-1381-48ff-94ca-28b1628d5ff8",
+              "id": "b4951022-7fe8-47b2-8e28-6869102aab4a",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -635,6 +635,972 @@
         }
       ],
       "event": []
+    },
+    {
+      "id": "33cc16ab-f31f-41a1-b62f-ee8074113e53",
+      "name": "wallets",
+      "description": {
+        "content": "",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "46e86826-06e0-4b48-b037-ad3ddac260b6",
+          "name": "Crea una wallet para el usuario autenticado",
+          "request": {
+            "name": "Crea una wallet para el usuario autenticado",
+            "description": {},
+            "url": {
+              "path": [
+                "wallets"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/wallets"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"USD\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "6adeaae4-4490-4dc3-917d-e1f817e0fc69",
+              "name": "Wallet creada",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"currency\": \"USD\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "d037c7a3-52ee-480e-876b-b3d3ff4728ed",
+              "name": "Ya existe una wallet en esa moneda",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"currency\": \"USD\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"nace con saldo cero\", () => pm.expect(pm.response.json().balance).to.eql(\"0.0000\"));",
+                  "pm.test(\"expone el UUID publico, no el entero interno\", () => {",
+                  "  pm.expect(pm.response.json().id).to.match(/^[0-9a-f-]{36}$/);",
+                  "});",
+                  "pm.environment.set(\"walletId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "0203ed21-a743-4dc1-b0d4-9d3db7ee0101",
+          "name": "Lista las wallets del usuario autenticado",
+          "request": {
+            "name": "Lista las wallets del usuario autenticado",
+            "description": {},
+            "url": {
+              "path": [
+                "wallets"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/wallets"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "39b6d0eb-da0c-4b9b-b234-c278af4076c0",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"devuelve una lista\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "7da83b60-52af-4de8-9b99-fed84da94afc",
+          "name": "Consulta el saldo de una wallet propia",
+          "request": {
+            "name": "Consulta el saldo de una wallet propia",
+            "description": {},
+            "url": {
+              "path": [
+                "wallets",
+                "{{walletId}}",
+                "balance"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "string",
+                  "key": "id",
+                  "description": "(Required) "
+                }
+              ],
+              "raw": "{{baseUrl}}/wallets/{{walletId}}/balance"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "7e408698-d967-4861-b068-840320a6303c",
+              "name": "No existe o no es tuya",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets",
+                    ":id",
+                    "balance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"trae el saldo\", () => pm.expect(pm.response.json().balance).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "3c19d1e3-6515-44c1-ac3e-72cd13e75a92",
+          "name": "Historial de movimientos, del más reciente al más antiguo",
+          "request": {
+            "name": "Historial de movimientos, del más reciente al más antiguo",
+            "description": {},
+            "url": {
+              "path": [
+                "wallets",
+                "{{walletId}}",
+                "transactions"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "disabled": false,
+                  "key": "limit",
+                  "value": "20"
+                }
+              ],
+              "variable": [
+                {
+                  "disabled": false,
+                  "type": "any",
+                  "value": "string",
+                  "key": "id",
+                  "description": "(Required) "
+                }
+              ],
+              "raw": "{{baseUrl}}/wallets/{{walletId}}/transactions?page=1&limit=20"
+            },
+            "method": "GET"
+          },
+          "response": [
+            {
+              "id": "6b9b091a-c3c7-48cf-b65b-fb0cf574ff4d",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets",
+                    ":id",
+                    "transactions"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"200 OK\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"viene paginado\", () => {",
+                  "  pm.expect(pm.response.json().meta).to.have.property(\"total\");",
+                  "  pm.expect(pm.response.json().meta).to.have.property(\"totalPages\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ],
+      "event": []
+    },
+    {
+      "id": "eebe8301-4c43-4541-b28e-94b28bd8c091",
+      "name": "transactions",
+      "description": {
+        "content": "",
+        "type": "text/plain"
+      },
+      "item": [
+        {
+          "id": "9ce005fc-f149-4e93-972d-016d005ec5c9",
+          "name": "Deposita en una wallet propia",
+          "request": {
+            "name": "Deposita en una wallet propia",
+            "description": {},
+            "url": {
+              "path": [
+                "transactions",
+                "deposit"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/transactions/deposit"
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                "key": "Idempotency-Key",
+                "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletId\": \"{{walletId}}\",\n  \"amount\": \"500.00\",\n  \"description\": \"Depósito de prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "cfdd16b3-c99d-4c50-b6a2-b4c0a20c9e7c",
+              "name": "Depósito realizado",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "deposit"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"73348563-2053-da00-044c-779783ce0dd7\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "2870f548-1110-4213-8598-9b4b94eab758",
+              "name": "Datos inválidos o falta Idempotency-Key",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "deposit"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"73348563-2053-da00-044c-779783ce0dd7\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: require(\"uuid\").v4() });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"acredita el monto\", () => pm.expect(pm.response.json().amount).to.eql(\"500.0000\"));",
+                  "// La llave se guarda para que la peticion de reintento pueda repetirla.",
+                  "pm.environment.set(\"lastIdempotencyKey\", pm.request.headers.get(\"Idempotency-Key\"));",
+                  "pm.environment.set(\"lastTxId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "2feb8d37-2db7-46e4-8cf1-2b81ea7b490e",
+          "name": "Retira de una wallet propia",
+          "request": {
+            "name": "Retira de una wallet propia",
+            "description": {},
+            "url": {
+              "path": [
+                "transactions",
+                "withdraw"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/transactions/withdraw"
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                "key": "Idempotency-Key",
+                "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walletId\": \"{{walletId}}\",\n  \"amount\": \"100.00\",\n  \"description\": \"Retiro de prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "f75b2551-ecbb-4d3d-afa0-a4ff75f202b8",
+              "name": "Fondos insuficientes",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "withdraw"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"e49ed05d-3f0a-aaa2-06ad-5d8be759ba92\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: require(\"uuid\").v4() });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"descuenta el monto\", () => pm.expect(pm.response.json().type).to.eql(\"withdrawal\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "a01a8df7-07b1-40a0-a9fb-de5e4ceeb3a7",
+          "name": "Transfiere entre wallets",
+          "request": {
+            "name": "Transfiere entre wallets",
+            "description": {},
+            "url": {
+              "path": [
+                "transactions",
+                "transfer"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [],
+              "raw": "{{baseUrl}}/transactions/transfer"
+            },
+            "header": [
+              {
+                "disabled": false,
+                "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                "key": "Idempotency-Key",
+                "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromWalletId\": \"{{walletId}}\",\n  \"toWalletId\": \"{{walletDestinoId}}\",\n  \"amount\": \"50.00\",\n  \"description\": \"Transferencia de prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "2a0ebba2-dd28-4a54-a1f2-f11b344a73f1",
+              "name": "La wallet origen o destino no existe",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "transfer"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"3febccae-def0-79ee-8c3a-b13ac4541ce8\",\n  \"toWalletId\": \"08434781-42e4-a1d5-b622-a14ec208d4cb\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "ce9f40f3-2c52-41c3-b392-e41e5cf94224",
+              "name": "Fondos insuficientes",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "transfer"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"3febccae-def0-79ee-8c3a-b13ac4541ce8\",\n  \"toWalletId\": \"08434781-42e4-a1d5-b622-a14ec208d4cb\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({ key: \"Idempotency-Key\", value: require(\"uuid\").v4() });",
+                  "",
+                  "if (!pm.environment.get(\"walletDestinoId\")) {",
+                  "  const n = Date.now();",
+                  "  pm.sendRequest({",
+                  "    url: pm.environment.get(\"baseUrl\") + \"/auth/register\",",
+                  "    method: \"POST\",",
+                  "    header: { \"Content-Type\": \"application/json\" },",
+                  "    body: { mode: \"raw\", raw: JSON.stringify({",
+                  "      email: `destino-${n}@fintech.test`,",
+                  "      password: \"Password123!\",",
+                  "      firstName: \"Destino\",",
+                  "      lastName: \"Prueba\",",
+                  "      documentType: \"CC\",",
+                  "      documentNumber: String(n).slice(-10),",
+                  "    })},",
+                  "  }, (err, res) => {",
+                  "    if (err) return;",
+                  "    const tokenDestino = res.json().tokens.accessToken;",
+                  "    pm.sendRequest({",
+                  "      url: pm.environment.get(\"baseUrl\") + \"/wallets\",",
+                  "      method: \"POST\",",
+                  "      header: { \"Content-Type\": \"application/json\", Authorization: \"Bearer \" + tokenDestino },",
+                  "      body: { mode: \"raw\", raw: JSON.stringify({ currency: \"USD\" }) },",
+                  "    }, (err2, res2) => {",
+                  "      if (!err2) pm.environment.set(\"walletDestinoId\", res2.json().id);",
+                  "    });",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"201 Created\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"sale de la wallet origen\", () => pm.expect(pm.response.json().type).to.eql(\"transfer_out\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ],
+      "event": []
     }
   ],
   "event": [],
@@ -646,7 +1612,7 @@
     }
   ],
   "info": {
-    "_postman_id": "d6eaaf5f-9a07-4f77-9dfa-4ba2a8cc4589",
+    "_postman_id": "4e7392a2-42c1-42d2-8f99-c4b080e760c3",
     "name": "Wallet + Crédito",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Generada desde el OpenAPI del gateway con scripts/generate-postman.js.\n\nEl token se captura solo: corre \"Registro\" o \"Login\" y el resto de peticiones ya van autenticadas. No hace falta copiar nada a mano.\n\nRequiere el stack arriba: npm run stack:up"

@@ -111,7 +111,7 @@ SELECT * FROM wallet.reconciliar();
 
 ## Estado
 
-**69 tests** en verde: 54 de la capa de datos, 15 e2e contra el stack real.
+**95 tests** en verde: 54 de la capa de datos, 41 e2e contra el stack real.
 
 - [x] Esquema, roles y aislamiento por `GRANT`
 - [x] Las 3 funciones del Ejercicio 3 + trigger + reconciliación
@@ -119,6 +119,6 @@ SELECT * FROM wallet.reconciliar();
 - [x] Los 4 reportes del Ejercicio 2
 - [x] ER y decisiones de diseño
 - [x] auth-service + gateway: JWT, roles, rate limiting en Redis
-- [x] Swagger y colección Postman (auth)
-- [ ] wallet-service (idempotencia por API)
+- [x] Swagger y colección Postman
+- [x] wallet-service: wallets, depósitos, retiros, transferencias e idempotencia
 - [ ] credit-service (saga de desembolso)

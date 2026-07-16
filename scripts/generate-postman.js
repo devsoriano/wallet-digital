@@ -70,7 +70,63 @@ pm.test("es el usuario del token", () => {
   'POST /auth/logout': `
 pm.test("200 OK", () => pm.response.to.have.status(200));
 `,
+  'POST /wallets': `
+pm.test("201 Created", () => pm.response.to.have.status(201));
+pm.test("nace con saldo cero", () => pm.expect(pm.response.json().balance).to.eql("0.0000"));
+pm.test("expone el UUID publico, no el entero interno", () => {
+  pm.expect(pm.response.json().id).to.match(/^[0-9a-f-]{36}$/);
+});
+pm.environment.set("walletId", pm.response.json().id);
+`,
+  'GET /wallets': `
+pm.test("200 OK", () => pm.response.to.have.status(200));
+pm.test("devuelve una lista", () => pm.expect(pm.response.json()).to.be.an("array"));
+`,
+  'GET /wallets/:id/balance': `
+pm.test("200 OK", () => pm.response.to.have.status(200));
+pm.test("trae el saldo", () => pm.expect(pm.response.json().balance).to.be.a("string"));
+`,
+  'GET /wallets/:id/transactions': `
+pm.test("200 OK", () => pm.response.to.have.status(200));
+pm.test("viene paginado", () => {
+  pm.expect(pm.response.json().meta).to.have.property("total");
+  pm.expect(pm.response.json().meta).to.have.property("totalPages");
+});
+`,
+  'POST /transactions/deposit': `
+pm.test("201 Created", () => pm.response.to.have.status(201));
+pm.test("acredita el monto", () => pm.expect(pm.response.json().amount).to.eql("500.0000"));
+// La llave se guarda para que la peticion de reintento pueda repetirla.
+pm.environment.set("lastIdempotencyKey", pm.request.headers.get("Idempotency-Key"));
+pm.environment.set("lastTxId", pm.response.json().id);
+`,
+  'POST /transactions/withdraw': `
+pm.test("201 Created", () => pm.response.to.have.status(201));
+pm.test("descuenta el monto", () => pm.expect(pm.response.json().type).to.eql("withdrawal"));
+`,
+  'POST /transactions/transfer': `
+pm.test("201 Created", () => pm.response.to.have.status(201));
+pm.test("sale de la wallet origen", () => pm.expect(pm.response.json().type).to.eql("transfer_out"));
+`,
 };
+
+/** Cuerpos de ejemplo por endpoint. */
+const CUERPOS = {
+  'POST /wallets': { currency: 'USD' },
+  'POST /transactions/deposit': { walletId: '{{walletId}}', amount: '500.00', description: 'Depósito de prueba' },
+  'POST /transactions/withdraw': { walletId: '{{walletId}}', amount: '100.00', description: 'Retiro de prueba' },
+  'POST /transactions/transfer': {
+    fromWalletId: '{{walletId}}',
+    toWalletId: '{{walletDestinoId}}',
+    amount: '50.00',
+    description: 'Transferencia de prueba',
+  },
+};
+
+/** Cada operación con dinero necesita una llave nueva. */
+const PRE_REQUEST_IDEMPOTENCIA = `
+pm.request.headers.upsert({ key: "Idempotency-Key", value: require("uuid").v4() });
+`;
 
 /**
  * Cada corrida registra un email y documento nuevos. Sin esto la colección sólo
@@ -88,6 +144,43 @@ const nombreDe = (item) => {
   const p = '/' + (item.request?.url?.path ?? []).join('/');
   return `${m} ${p}`;
 };
+
+/**
+ * La transferencia necesita una wallet ajena a la que enviar. Se crea sobre la
+ * marcha con pm.sendRequest en vez de exigir que quien abra la colección
+ * registre un segundo usuario a mano.
+ */
+const PRE_REQUEST_TRANSFER = `
+pm.request.headers.upsert({ key: "Idempotency-Key", value: require("uuid").v4() });
+
+if (!pm.environment.get("walletDestinoId")) {
+  const n = Date.now();
+  pm.sendRequest({
+    url: pm.environment.get("baseUrl") + "/auth/register",
+    method: "POST",
+    header: { "Content-Type": "application/json" },
+    body: { mode: "raw", raw: JSON.stringify({
+      email: \`destino-\${n}@fintech.test\`,
+      password: "Password123!",
+      firstName: "Destino",
+      lastName: "Prueba",
+      documentType: "CC",
+      documentNumber: String(n).slice(-10),
+    })},
+  }, (err, res) => {
+    if (err) return;
+    const tokenDestino = res.json().tokens.accessToken;
+    pm.sendRequest({
+      url: pm.environment.get("baseUrl") + "/wallets",
+      method: "POST",
+      header: { "Content-Type": "application/json", Authorization: "Bearer " + tokenDestino },
+      body: { mode: "raw", raw: JSON.stringify({ currency: "USD" }) },
+    }, (err2, res2) => {
+      if (!err2) pm.environment.set("walletDestinoId", res2.json().id);
+    });
+  });
+}
+`;
 
 /** Recorre el árbol de la colección aplicando fn a cada request. */
 const recorrer = (items, fn) => {
@@ -131,7 +224,18 @@ converter.convert(
       // El conversor apunta a la url del server; se parametriza.
       if (item.request.url) {
         item.request.url.host = ['{{baseUrl}}'];
-        item.request.url.raw = `{{baseUrl}}/${(item.request.url.path ?? []).join('/')}`;
+
+        // Y rellena los path params con el literal "string", así que
+        // /wallets/:id/balance se convierte en /wallets/string/balance. Se
+        // sustituye por la variable que el test de creación deja puesta.
+        item.request.url.path = (item.request.url.path ?? []).map((seg) =>
+          seg === ':id' || seg === 'string' ? '{{walletId}}' : seg,
+        );
+        const qs = (item.request.url.query ?? [])
+          .map((q) => `${q.key}=${q.value}`)
+          .join('&');
+        item.request.url.raw =
+          `{{baseUrl}}/${item.request.url.path.join('/')}` + (qs ? `?${qs}` : '');
       }
 
       if (['POST /auth/register', 'POST /auth/login', 'POST /auth/refresh'].includes(nombre)) {
@@ -186,6 +290,27 @@ converter.convert(
         };
       }
 
+      if (CUERPOS[nombre]) {
+        item.request.body = {
+          mode: 'raw',
+          raw: JSON.stringify(CUERPOS[nombre], null, 2),
+          options: { raw: { language: 'json' } },
+        };
+      }
+
+      // Las operaciones con dinero llevan una llave nueva en cada envío: si se
+      // dejara fija, el segundo depósito legítimo devolvería el primero.
+      if (nombre.startsWith('POST /transactions/')) {
+        const script =
+          nombre === 'POST /transactions/transfer'
+            ? PRE_REQUEST_TRANSFER
+            : PRE_REQUEST_IDEMPOTENCIA;
+        eventos.push({
+          listen: 'prerequest',
+          script: { type: 'text/javascript', exec: script.trim().split('\n') },
+        });
+      }
+
       if (TESTS[nombre]) {
         eventos.push({
           listen: 'test',
@@ -210,6 +335,10 @@ converter.convert(
         { key: 'userId', value: '', enabled: true },
         { key: 'testEmail', value: '', enabled: true },
         { key: 'testDocumento', value: '', enabled: true },
+        { key: 'walletId', value: '', enabled: true },
+        { key: 'walletDestinoId', value: '', enabled: true },
+        { key: 'lastIdempotencyKey', value: '', enabled: true },
+        { key: 'lastTxId', value: '', enabled: true },
       ],
       _postman_variable_scope: 'environment',
     };

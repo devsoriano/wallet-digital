@@ -14,16 +14,17 @@
     "test:watch": "jest --watch",
     "test:verbose": "jest --verbose",
     "test:db": "jest --selectProjects db",
-    "build": "nest build auth-service && nest build api-gateway",
+    "build": "nest build auth-service && nest build wallet-service && nest build api-gateway",
     "start:auth": "node dist/apps/auth-service/src/main.js",
     "start:gw": "node dist/apps/api-gateway/src/main.js",
-    "stack:up": "npm run db:up && npm run build && (npm run start:auth & npm run start:gw & sleep 8)",
+    "stack:up": "npm run db:up && npm run build && (npm run start:auth & npm run start:wallet & npm run start:gw & sleep 10)",
     "stack:down": "pkill -f 'dist/apps' || true",
     "test:e2e": "jest --selectProjects e2e",
     "test:all": "jest --selectProjects db && jest --selectProjects e2e",
     "openapi": "curl -sf http://localhost:3000/docs-json -o docs/openapi.json && echo 'docs/openapi.json actualizado'",
     "postman": "npm run openapi && node scripts/generate-postman.js",
-    "postman:run": "newman run postman/fintech.postman_collection.json -e postman/fintech.postman_environment.json"
+    "postman:run": "newman run postman/fintech.postman_collection.json -e postman/fintech.postman_environment.json",
+    "start:wallet": "node dist/apps/wallet-service/src/main.js"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.24",
