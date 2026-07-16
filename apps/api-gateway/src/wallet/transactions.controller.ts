@@ -12,6 +12,7 @@ import {
 } from '@app/contracts';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { SoloLimiteGlobal } from '../common/decorators/throttle-global.decorator';
+import { ApiOperacionConDinero } from '../common/decorators/api-responses.decorator';
 import { IdempotencyKey } from '../common/decorators/idempotency-key.decorator';
 
 const CABECERA_IDEMPOTENCIA = {
@@ -33,9 +34,15 @@ export class TransactionsController {
   @Post('deposit')
   @HttpCode(HttpStatus.CREATED)
   @ApiHeader(CABECERA_IDEMPOTENCIA)
-  @ApiOperation({ summary: 'Deposita en una wallet propia' })
-  @ApiResponse({ status: 201, description: 'Depósito realizado' })
-  @ApiResponse({ status: 400, description: 'Datos inválidos o falta Idempotency-Key' })
+  @ApiOperacionConDinero()
+  @ApiOperation({
+    summary: 'Deposita en una wallet propia',
+    description:
+      'El monto va como string ("150.50"), no como número: JSON.parse convierte los ' +
+      'números a double y un double no representa 0.1 exactamente. Repetir la misma ' +
+      'Idempotency-Key devuelve el depósito original en vez de duplicarlo.',
+  })
+  @ApiResponse({ status: 201, description: 'Depósito realizado, o el original si la llave se repite' })
   deposit(
     @CurrentUser('sub') userId: string,
     @Body() dto: DepositDto,
@@ -49,8 +56,9 @@ export class TransactionsController {
   @Post('withdraw')
   @HttpCode(HttpStatus.CREATED)
   @ApiHeader(CABECERA_IDEMPOTENCIA)
+  @ApiOperacionConDinero()
   @ApiOperation({ summary: 'Retira de una wallet propia' })
-  @ApiResponse({ status: 422, description: 'Fondos insuficientes' })
+  @ApiResponse({ status: 201, description: 'Retiro realizado' })
   withdraw(
     @CurrentUser('sub') userId: string,
     @Body() dto: WithdrawDto,
@@ -64,9 +72,19 @@ export class TransactionsController {
   @Post('transfer')
   @HttpCode(HttpStatus.CREATED)
   @ApiHeader(CABECERA_IDEMPOTENCIA)
-  @ApiOperation({ summary: 'Transfiere entre wallets' })
-  @ApiResponse({ status: 422, description: 'Fondos insuficientes' })
-  @ApiResponse({ status: 404, description: 'La wallet origen o destino no existe' })
+  @ApiOperacionConDinero()
+  @ApiOperation({
+    summary: 'Transfiere entre wallets',
+    description:
+      'La wallet origen debe ser tuya; la destino puede ser de cualquiera. Ambas ' +
+      'deben ser de la misma moneda: sin tasas de cambio, convertir sería inventar ' +
+      'un número.',
+  })
+  @ApiResponse({ status: 201, description: 'Transferencia realizada' })
+  @ApiResponse({
+    status: 409,
+    description: 'La wallet destino no está activa, o las monedas no coinciden',
+  })
   transfer(
     @CurrentUser('sub') userId: string,
     @Body() dto: TransferDto,

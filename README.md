@@ -29,9 +29,9 @@ porque el arnés de pruebas vive fuera de los contenedores y les habla por HTTP.
 
 | | Dónde |
 |---|---|
-| Base de datos (UI web) | http://localhost:8080 — Adminer |
+| **API** | http://localhost:3000/docs — Swagger: 24 endpoints, con sus códigos de error |
+| Base de datos | http://localhost:8080 — Adminer |
 | Colas | http://localhost:15672 — RabbitMQ (`guest`/`guest`) |
-| API | http://localhost:3000/docs — Swagger |
 
 Credenciales de Adminer: sistema `PostgreSQL`, servidor `postgres`, usuario
 `postgres`, contraseña `postgres_dev_only`, base `fintech`.

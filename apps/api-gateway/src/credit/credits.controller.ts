@@ -17,6 +17,12 @@ import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Roles } from '../common/decorators/roles.decorator';
 import { IdempotencyKey } from '../common/decorators/idempotency-key.decorator';
 import { SoloLimiteGlobal } from '../common/decorators/throttle-global.decorator';
+import {
+  ApiAutenticado,
+  ApiOperacionConDinero,
+  ApiRecursoPorId,
+  ApiSoloAnalista,
+} from '../common/decorators/api-responses.decorator';
 
 @ApiTags('credits')
 @ApiBearerAuth()
@@ -26,28 +32,41 @@ export class CreditsController {
   constructor(@Inject(CREDIT_SERVICE) private readonly credit: ClientProxy) {}
 
   @Post('applications')
+  @ApiAutenticado()
   @ApiOperation({ summary: 'Solicita un crédito' })
   @ApiResponse({ status: 201, description: 'Solicitud creada, queda pendiente de revisión' })
+  @ApiResponse({ status: 400, description: 'Monto o plazo inválidos (plazo entre 1 y 120 meses)' })
   apply(@CurrentUser('sub') userId: string, @Body() dto: ApplyCreditDto): Promise<PublicCredit> {
     return firstValueFrom(this.credit.send<PublicCredit>(CREDIT_PATTERNS.APPLY, { userId, dto }));
   }
 
   @Get('applications')
+  @ApiAutenticado()
   @ApiOperation({ summary: 'Lista mis solicitudes' })
+  @ApiResponse({ status: 200, description: 'Las solicitudes del usuario' })
   findMine(@CurrentUser('sub') userId: string): Promise<PublicCredit[]> {
     return firstValueFrom(this.credit.send<PublicCredit[]>(CREDIT_PATTERNS.FIND_MINE, { userId }));
   }
 
   @Get('applications/pending')
   @Roles('analyst', 'admin')
-  @ApiOperation({ summary: 'Cola de solicitudes por revisar' })
-  @ApiResponse({ status: 403, description: 'Requiere rol analyst o admin' })
+  @ApiSoloAnalista()
+  @ApiOperation({
+    summary: 'Cola de solicitudes por revisar',
+    description: 'Incluye las que quedaron en approved_pending_disbursement esperando reintento.',
+  })
+  @ApiResponse({ status: 200, description: 'Solicitudes pendientes' })
   findPending(): Promise<PublicCredit[]> {
     return firstValueFrom(this.credit.send<PublicCredit[]>(CREDIT_PATTERNS.FIND_PENDING, {}));
   }
 
   @Get('applications/:id')
-  @ApiOperation({ summary: 'Detalle de una solicitud' })
+  @ApiRecursoPorId()
+  @ApiOperation({
+    summary: 'Detalle de una solicitud',
+    description: 'Un analista ve cualquier solicitud; un usuario, sólo las suyas.',
+  })
+  @ApiResponse({ status: 200, description: 'La solicitud' })
   findOne(
     @CurrentUser() user: JwtPayload,
     @Param('id', ParseUUIDPipe) creditId: string,
@@ -67,9 +86,16 @@ export class CreditsController {
       'wallet-service, así que es una saga: si falla, el crédito queda en ' +
       'approved_pending_disbursement y se reintenta — la aprobación no se revierte.',
   })
-  @ApiResponse({ status: 200, description: 'Aprobado y desembolsado' })
-  @ApiResponse({ status: 403, description: 'Requiere rol analyst o admin' })
-  @ApiResponse({ status: 409, description: 'El crédito no está pendiente' })
+  @ApiSoloAnalista()
+  @ApiResponse({
+    status: 200,
+    description:
+      'Aprobado. El estado será "disbursed" si el dinero llegó a la wallet, o ' +
+      '"approved_pending_disbursement" si el desembolso falló y quedó para reintento.',
+  })
+  @ApiResponse({ status: 400, description: 'Tasa inválida, o monto aprobado mayor al solicitado' })
+  @ApiResponse({ status: 404, description: 'El crédito no existe' })
+  @ApiResponse({ status: 409, description: 'El crédito ya no está pendiente de revisión' })
   approve(
     @CurrentUser('sub') approvedBy: string,
     @Param('id', ParseUUIDPipe) creditId: string,
@@ -82,7 +108,12 @@ export class CreditsController {
 
   @Patch('applications/:id/reject')
   @Roles('analyst', 'admin')
-  @ApiOperation({ summary: 'Rechaza un crédito' })
+  @ApiSoloAnalista()
+  @ApiOperation({ summary: 'Rechaza un crédito, guardando el motivo' })
+  @ApiResponse({ status: 200, description: 'Rechazado' })
+  @ApiResponse({ status: 400, description: 'Falta el motivo' })
+  @ApiResponse({ status: 404, description: 'El crédito no existe' })
+  @ApiResponse({ status: 409, description: 'El crédito ya no está pendiente de revisión' })
   reject(
     @CurrentUser('sub') rejectedBy: string,
     @Param('id', ParseUUIDPipe) creditId: string,
@@ -94,7 +125,14 @@ export class CreditsController {
   }
 
   @Get(':id/installments')
-  @ApiOperation({ summary: 'Plan de pagos del crédito' })
+  @ApiRecursoPorId()
+  @ApiOperation({
+    summary: 'Plan de pagos del crédito',
+    description:
+      'Sistema francés (cuota fija). La última cuota absorbe el residuo de redondeo, ' +
+      'para que la suma del capital sea el principal exacto.',
+  })
+  @ApiResponse({ status: 200, description: 'Las cuotas, en orden' })
   installments(
     @CurrentUser() user: JwtPayload,
     @Param('id', ParseUUIDPipe) creditId: string,
@@ -116,7 +154,12 @@ export class CreditsController {
     summary: 'Paga una cuota desde una wallet propia',
     description: 'Cobra primero y marca la cuota después: al revés, un cobro fallido dejaría una cuota saldada que nadie pagó.',
   })
-  @ApiResponse({ status: 422, description: 'Fondos insuficientes en la wallet' })
+  @ApiOperacionConDinero()
+  @ApiResponse({ status: 201, description: 'Cuota pagada' })
+  @ApiResponse({
+    status: 409,
+    description: 'El crédito no admite pagos en su estado actual, o la cuota ya está pagada',
+  })
   pay(
     @CurrentUser('sub') userId: string,
     @Param('id', ParseUUIDPipe) creditId: string,

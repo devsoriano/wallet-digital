@@ -1,7 +1,7 @@
 {
   "item": [
     {
-      "id": "33459d7c-f942-4561-91e0-925e5de2c75c",
+      "id": "54b6233a-c000-4534-9d17-27e2f7d07696",
       "name": "auth",
       "description": {
         "content": "",
@@ -9,11 +9,14 @@
       },
       "item": [
         {
-          "id": "4819ef69-e407-4c94-ab0c-098b1a1fc8cc",
+          "id": "6d9e826e-ee85-4afe-a167-332210f90742",
           "name": "Registra un usuario y devuelve sus tokens",
           "request": {
             "name": "Registra un usuario y devuelve sus tokens",
-            "description": {},
+            "description": {
+              "content": "El rol siempre es \"user\": mandar \"role\" en el cuerpo devuelve 400. Promover a analyst o admin es una operación administrativa, no de autoservicio.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "auth",
@@ -48,7 +51,7 @@
           },
           "response": [
             {
-              "id": "14b986f9-bdfd-415d-94ee-0a818f5f67b7",
+              "id": "4e0c6a92-8085-43ad-a3e2-22209d2b7453",
               "name": "Usuario creado",
               "originalRequest": {
                 "url": {
@@ -86,7 +89,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "169da319-406e-4ec5-89e5-31c6dc3bcfd9",
+              "id": "d7eaf9b1-65b6-43d5-91b0-a2892ece1f9f",
               "name": "Datos inválidos",
               "originalRequest": {
                 "url": {
@@ -124,7 +127,7 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "6a80ecd5-f6fd-4ac1-af07-b1ad65f0bc46",
+              "id": "27c13ec7-4ede-44b2-9eb9-b5be20771d0b",
               "name": "El email o documento ya existe",
               "originalRequest": {
                 "url": {
@@ -203,11 +206,14 @@
           }
         },
         {
-          "id": "836f7131-70db-4f0b-8c7e-f42cdcbb7e11",
+          "id": "94dd202d-8bc4-498b-b1f8-3b2f71d39922",
           "name": "Autentica y devuelve tokens",
           "request": {
             "name": "Autentica y devuelve tokens",
-            "description": {},
+            "description": {
+              "content": "Responde igual ante email inexistente y contraseña incorrecta: distinguirlos convertiría el login en un oráculo que confirma qué cuentas existen.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "auth",
@@ -242,7 +248,7 @@
           },
           "response": [
             {
-              "id": "4fcb8ded-3ef7-4dcf-9d52-5e4f7d6150f5",
+              "id": "1b4020d7-01ea-41c1-a46d-5a1dd17a4d97",
               "name": "Autenticado",
               "originalRequest": {
                 "url": {
@@ -280,7 +286,45 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "b315ec22-c521-4bd0-a716-a71ad4ff4b01",
+              "id": "ae74d7c5-1f02-4f2d-92b8-81b9b3e0339a",
+              "name": "Datos inválidos",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"rafael@fintech.test\",\n  \"password\": \"Password123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "ff6c701b-2d0e-4287-a5ec-8964860d278d",
               "name": "Credenciales inválidas",
               "originalRequest": {
                 "url": {
@@ -318,8 +362,8 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "e5097b6d-1f18-428f-a251-173ee37780dd",
-              "name": "Demasiados intentos",
+              "id": "9f6ca82d-eaeb-4c5d-ae1e-cee4fc98ef51",
+              "name": "Demasiados intentos. Límite de 5 por IP y 5 por cuenta cada 15 minutos.",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -378,11 +422,14 @@
           }
         },
         {
-          "id": "70f3efd1-646f-40ba-9ed3-7ecba0c9491f",
+          "id": "4cc61630-8175-4f62-a699-c64382573579",
           "name": "Rota el refresh token y emite un access nuevo",
           "request": {
             "name": "Rota el refresh token y emite un access nuevo",
-            "description": {},
+            "description": {
+              "content": "La rotación es lo que hace visible un robo: al usar el refresh token, el anterior queda revocado. Si alguien lo robó y lo usa, el legítimo deja de funcionar y el titular se entera.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "auth",
@@ -417,8 +464,84 @@
           },
           "response": [
             {
-              "id": "c628eafc-39f4-4206-9cfb-dc97f097223a",
-              "name": "Refresh token inválido o expirado",
+              "id": "c8c07846-01a1-47fb-8b11-3e24213a9466",
+              "name": "Tokens nuevos",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "refresh"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refreshToken\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "88c25c30-05ce-40e9-80fc-e31667708b70",
+              "name": "El refresh token no tiene el formato esperado",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "refresh"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refreshToken\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "458372ae-eaf9-4c84-b1e2-cd4580b89fb6",
+              "name": "Refresh token inválido, expirado o ya usado",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -478,7 +601,7 @@
           }
         },
         {
-          "id": "7139fafb-ae0a-437e-a657-c3937c7958a3",
+          "id": "9a514a6b-78da-4024-b8bd-5be5667ca995",
           "name": "Devuelve el usuario del token",
           "request": {
             "name": "Devuelve el usuario del token",
@@ -499,8 +622,48 @@
           },
           "response": [
             {
-              "id": "d7859506-4ca2-462d-9994-4096f966e11b",
-              "name": "Falta el token o no es válido",
+              "id": "577c5d5e-5a35-4b9c-ad41-c7a120578829",
+              "name": "El usuario autenticado, sin datos sensibles",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "ffd22b74-5d64-42ee-83bf-5640a6cefaf0",
+              "name": "Falta el token de acceso o no es válido",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -558,11 +721,14 @@
           }
         },
         {
-          "id": "800d66da-21a6-4395-9d76-9647fb873aeb",
+          "id": "e913e6fd-2af4-4f05-9b58-a69d0c26cdd4",
           "name": "Revoca todos los refresh tokens del usuario",
           "request": {
             "name": "Revoca todos los refresh tokens del usuario",
-            "description": {},
+            "description": {
+              "content": "El access token sigue siendo válido hasta que expira (15 min): un JWT no se puede revocar sin consultar estado en cada petición, que es justo lo que un JWT viene a evitar. Lo que se corta es la renovación.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "auth",
@@ -579,7 +745,8 @@
           },
           "response": [
             {
-              "id": "dc42c607-515c-4faa-a732-d31b8eac068b",
+              "id": "39674a51-7d74-4adb-8024-10d1b8ac77cd",
+              "name": "Sesiones cerradas",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -616,6 +783,46 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "1de91f63-fc75-4d3a-819a-e012a7df2532",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "logout"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -637,7 +844,7 @@
       "event": []
     },
     {
-      "id": "daa3e5d0-85ea-4b7c-baa9-9461c560c9a2",
+      "id": "2efb3768-ee18-4aba-a1fc-498173838bb7",
       "name": "wallets",
       "description": {
         "content": "",
@@ -645,11 +852,14 @@
       },
       "item": [
         {
-          "id": "e62b2df6-f164-4b79-9668-1cf0fb3cedb7",
+          "id": "6281d76b-695d-4f41-9b5e-7c1e499a537e",
           "name": "Crea una wallet para el usuario autenticado",
           "request": {
             "name": "Crea una wallet para el usuario autenticado",
-            "description": {},
+            "description": {
+              "content": "El id que devuelve es un UUID público: el entero interno no sale nunca por la API.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "wallets"
@@ -680,8 +890,8 @@
           },
           "response": [
             {
-              "id": "7517f3cc-7c19-4742-a63e-584049e2b062",
-              "name": "Wallet creada",
+              "id": "2bf52f34-6cf0-48c6-a5b5-9f8260983e93",
+              "name": "Wallet creada, con saldo 0",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -727,8 +937,102 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "a35daacb-dd34-4d56-b091-9cd21fee3271",
-              "name": "Ya existe una wallet en esa moneda",
+              "id": "49ad1c47-4070-4808-a1c7-90280894aa8c",
+              "name": "Moneda no soportada",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"currency\": \"USD\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "204b6e5c-ab31-4101-887e-b28c03d1ff92",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"currency\": \"USD\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "400dbb73-0b5d-4172-bfe0-345267cacbc4",
+              "name": "Ya tienes una wallet en esa moneda",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -795,7 +1099,7 @@
           }
         },
         {
-          "id": "816dd943-cb2c-4101-adfc-b4012b8a19b1",
+          "id": "9aa23c08-5d08-440e-b3bb-7a2607e7e048",
           "name": "Lista las wallets del usuario autenticado",
           "request": {
             "name": "Lista las wallets del usuario autenticado",
@@ -815,7 +1119,8 @@
           },
           "response": [
             {
-              "id": "19639cdc-d9ca-4013-bbe0-834c98392b99",
+              "id": "c6510635-3978-426f-b3d2-924dfd96c86e",
+              "name": "Las wallets del usuario",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -851,6 +1156,45 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "45657957-744d-4c5e-ada8-dc17993cd01e",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -870,7 +1214,7 @@
           }
         },
         {
-          "id": "6518e422-9ec7-4e2c-b633-5820dc93e083",
+          "id": "d74e4ce1-7511-42be-9b62-528c1e694faa",
           "name": "Consulta el saldo de una wallet propia",
           "request": {
             "name": "Consulta el saldo de una wallet propia",
@@ -900,8 +1244,155 @@
           },
           "response": [
             {
-              "id": "587b5fc7-d177-425f-b453-cc7054addfac",
-              "name": "No existe o no es tuya",
+              "id": "00019aec-f726-4032-8894-66566af6ba1a",
+              "name": "La wallet con su saldo actual",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets",
+                    ":id",
+                    "balance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "3e491988-1fa8-406d-89f2-6c2e7fc66e5a",
+              "name": "El id no es un UUID válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets",
+                    ":id",
+                    "balance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "45d504ce-e455-4039-8274-3d8257947633",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets",
+                    ":id",
+                    "balance"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "d75ce18a-a012-441c-8e7a-f185612a2ccc",
+              "name": "No existe, o no es tuyo. Se responde igual en ambos casos: un 403 confirmaría que el recurso existe y es de otra persona.",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -966,11 +1457,14 @@
           }
         },
         {
-          "id": "b97705a6-de52-4511-834f-e20ba1a4193a",
+          "id": "902c9a22-f732-4fdb-b06d-3fd0b88ec3f8",
           "name": "Historial de movimientos, del más reciente al más antiguo",
           "request": {
             "name": "Historial de movimientos, del más reciente al más antiguo",
-            "description": {},
+            "description": {
+              "content": "El limit se acota a 100 aunque se pida más.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "wallets",
@@ -1007,7 +1501,8 @@
           },
           "response": [
             {
-              "id": "af6e1560-84de-4695-b637-41499f772843",
+              "id": "8d83bf92-29d6-49d8-967d-c73da54badf3",
+              "name": "Página de movimientos con su metadata",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1062,6 +1557,180 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "76f1ed12-197b-49ac-9609-e8c7c42428bd",
+              "name": "El id no es un UUID válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets",
+                    ":id",
+                    "transactions"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "0cd6e9be-3ac9-468e-869c-fdba01689afd",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets",
+                    ":id",
+                    "transactions"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "965ccb18-f2a6-40c2-9f13-f2cd89a65a8d",
+              "name": "No existe, o no es tuyo. Se responde igual en ambos casos: un 403 confirmaría que el recurso existe y es de otra persona.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "wallets",
+                    ":id",
+                    "transactions"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -1087,7 +1756,7 @@
       "event": []
     },
     {
-      "id": "dc29054e-2dc0-46cf-89f1-65037879570e",
+      "id": "db4a990b-711c-4c0d-9c33-5bf2496833d7",
       "name": "transactions",
       "description": {
         "content": "",
@@ -1095,11 +1764,14 @@
       },
       "item": [
         {
-          "id": "293ecdbf-d588-4c3d-8599-cc07fe16762c",
+          "id": "d32cc1cd-c59d-44db-84f3-142f804ce86f",
           "name": "Deposita en una wallet propia",
           "request": {
             "name": "Deposita en una wallet propia",
-            "description": {},
+            "description": {
+              "content": "El monto va como string (\"150.50\"), no como número: JSON.parse convierte los números a double y un double no representa 0.1 exactamente. Repetir la misma Idempotency-Key devuelve el depósito original en vez de duplicarlo.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "transactions",
@@ -1137,8 +1809,8 @@
           },
           "response": [
             {
-              "id": "d69cfd05-ae9c-4f10-b957-0d0d97e57591",
-              "name": "Depósito realizado",
+              "id": "36c1510e-010a-478d-ba8a-065fe4cd0856",
+              "name": "Depósito realizado, o el original si la llave se repite",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1170,7 +1842,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"4790294f-483b-c64d-246d-10000a714c63\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"3dc92500-8e29-20d7-255c-362c734edc1f\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1191,8 +1863,8 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "50cf944a-9591-424e-be08-d44ce4a43f4b",
-              "name": "Datos inválidos o falta Idempotency-Key",
+              "id": "624e8039-649d-4d96-ae00-119a4662adcb",
+              "name": "Datos inválidos, o falta la cabecera Idempotency-Key (es obligatoria)",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1224,7 +1896,7 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"4790294f-483b-c64d-246d-10000a714c63\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"3dc92500-8e29-20d7-255c-362c734edc1f\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1234,6 +1906,222 @@
               },
               "status": "Bad Request",
               "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "b2c74544-aa03-4c14-8277-2eebebdf0f7f",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "deposit"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"3dc92500-8e29-20d7-255c-362c734edc1f\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "3f6b3d3b-1ca5-42b6-8d0b-dce75da19270",
+              "name": "La wallet no existe o no es tuya",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "deposit"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"3dc92500-8e29-20d7-255c-362c734edc1f\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "b86759c0-0c39-4f0d-a53b-140f61ae0b5e",
+              "name": "Fondos insuficientes. El mensaje viene de la función PL/pgSQL e incluye el saldo real y el monto requerido.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "deposit"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"3dc92500-8e29-20d7-255c-362c734edc1f\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "e401a2e3-ddf4-4b27-995f-7fff447a7c7d",
+              "name": "Demasiadas peticiones",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "deposit"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"150.50\",\n  \"walletId\": \"3dc92500-8e29-20d7-255c-362c734edc1f\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
               "header": [
                 {
                   "key": "Content-Type",
@@ -1274,7 +2162,7 @@
           }
         },
         {
-          "id": "1186bbdf-d671-4131-beae-bb20654a4cab",
+          "id": "abbdf9ed-6fe8-4a93-9d5f-3c4f206f1e4a",
           "name": "Retira de una wallet propia",
           "request": {
             "name": "Retira de una wallet propia",
@@ -1316,8 +2204,8 @@
           },
           "response": [
             {
-              "id": "43de3d60-20f6-42c0-860c-06fca0ed536f",
-              "name": "Fondos insuficientes",
+              "id": "83bfee31-cbc6-41f5-a6b0-d35fc20ac0ad",
+              "name": "Retiro realizado",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1349,7 +2237,223 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"63f7e422-db2e-d68a-d701-5eed73e98c2a\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"7dd635b5-ae7c-8dfd-acca-83f9434a5ac3\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "cd4e8f51-ee6a-4fcc-b0ea-8dca0d6e3edf",
+              "name": "Datos inválidos, o falta la cabecera Idempotency-Key (es obligatoria)",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "withdraw"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"7dd635b5-ae7c-8dfd-acca-83f9434a5ac3\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "92106897-e7ae-41c0-9c4c-97f6812a3912",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "withdraw"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"7dd635b5-ae7c-8dfd-acca-83f9434a5ac3\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "0fd1f5d5-55c4-44d1-b0cf-d4d8b645eca1",
+              "name": "La wallet no existe o no es tuya",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "withdraw"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"7dd635b5-ae7c-8dfd-acca-83f9434a5ac3\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "4ae24357-be77-4992-894a-2720b599d16b",
+              "name": "Fondos insuficientes. El mensaje viene de la función PL/pgSQL e incluye el saldo real y el monto requerido.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "withdraw"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"7dd635b5-ae7c-8dfd-acca-83f9434a5ac3\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1359,6 +2463,60 @@
               },
               "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
               "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "68a15666-d022-479e-9fba-f96670bf17df",
+              "name": "Demasiadas peticiones",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "withdraw"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"50.00\",\n  \"walletId\": \"7dd635b5-ae7c-8dfd-acca-83f9434a5ac3\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
               "header": [
                 {
                   "key": "Content-Type",
@@ -1396,11 +2554,14 @@
           }
         },
         {
-          "id": "acc0c8c0-79cd-4519-946d-cc78b3c4bf4a",
+          "id": "b75b5abb-53fd-4d2f-9b45-9227b3fe6b67",
           "name": "Transfiere entre wallets",
           "request": {
             "name": "Transfiere entre wallets",
-            "description": {},
+            "description": {
+              "content": "La wallet origen debe ser tuya; la destino puede ser de cualquiera. Ambas deben ser de la misma moneda: sin tasas de cambio, convertir sería inventar un número.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "transactions",
@@ -1438,8 +2599,8 @@
           },
           "response": [
             {
-              "id": "5171883d-0939-4c54-b22b-bdd6463cd678",
-              "name": "La wallet origen o destino no existe",
+              "id": "60b58b3f-9faa-4812-8029-f6e4d0bc42f8",
+              "name": "Transferencia realizada",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1471,7 +2632,169 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"b87c9798-76f1-2ac6-df88-4e79f7d33af0\",\n  \"toWalletId\": \"8a8c13c2-e898-224a-4312-aadb16e8ec3c\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"0bcd4f63-e009-a62b-14a4-17ca497e392a\",\n  \"toWalletId\": \"991cf511-12e3-309c-94a5-3d8821295d60\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "886714fd-0294-4abf-aa42-d12e7150310b",
+              "name": "Datos inválidos, o falta la cabecera Idempotency-Key (es obligatoria)",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "transfer"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"0bcd4f63-e009-a62b-14a4-17ca497e392a\",\n  \"toWalletId\": \"991cf511-12e3-309c-94a5-3d8821295d60\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "906673b6-fe6f-46c0-a136-5684c85cde22",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "transfer"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"0bcd4f63-e009-a62b-14a4-17ca497e392a\",\n  \"toWalletId\": \"991cf511-12e3-309c-94a5-3d8821295d60\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "80c88384-434f-4f28-a0f6-7373e5d485c2",
+              "name": "La wallet no existe o no es tuya",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "transfer"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"0bcd4f63-e009-a62b-14a4-17ca497e392a\",\n  \"toWalletId\": \"991cf511-12e3-309c-94a5-3d8821295d60\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1492,8 +2815,8 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "1a729069-8ad3-44f8-ab9c-dfc917893445",
-              "name": "Fondos insuficientes",
+              "id": "cf6014eb-eb31-48bc-92be-4a947f203741",
+              "name": "La wallet destino no está activa, o las monedas no coinciden",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1525,7 +2848,61 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"b87c9798-76f1-2ac6-df88-4e79f7d33af0\",\n  \"toWalletId\": \"8a8c13c2-e898-224a-4312-aadb16e8ec3c\",\n  \"description\": \"string\"\n}",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"0bcd4f63-e009-a62b-14a4-17ca497e392a\",\n  \"toWalletId\": \"991cf511-12e3-309c-94a5-3d8821295d60\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "88e4f914-724e-4b6e-b68d-7fa5b23e996b",
+              "name": "Fondos insuficientes. El mensaje viene de la función PL/pgSQL e incluye el saldo real y el monto requerido.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "transfer"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"0bcd4f63-e009-a62b-14a4-17ca497e392a\",\n  \"toWalletId\": \"991cf511-12e3-309c-94a5-3d8821295d60\",\n  \"description\": \"string\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1535,6 +2912,60 @@
               },
               "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
               "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "c68890a8-033a-46b9-b898-d1643b81fd90",
+              "name": "Demasiadas peticiones",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "transactions",
+                    "transfer"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por operación. Repetir la misma llave devuelve el resultado original en vez de mover el dinero otra vez, así un reintento por timeout no duplica nada.",
+                    "key": "Idempotency-Key",
+                    "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"75.25\",\n  \"fromWalletId\": \"0bcd4f63-e009-a62b-14a4-17ca497e392a\",\n  \"toWalletId\": \"991cf511-12e3-309c-94a5-3d8821295d60\",\n  \"description\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
               "header": [
                 {
                   "key": "Content-Type",
@@ -1603,7 +3034,7 @@
       "event": []
     },
     {
-      "id": "db1e5cf3-e1f5-4624-9277-3d25d31ef457",
+      "id": "9ed8cb6f-b78c-48db-810f-6b1eb5fe8986",
       "name": "credits",
       "description": {
         "content": "",
@@ -1611,7 +3042,7 @@
       },
       "item": [
         {
-          "id": "b5fb986f-76fe-4077-b6ac-5305b4634c8a",
+          "id": "3e178bf1-e604-43cc-ae42-bb4e74ca9ff5",
           "name": "Solicita un crédito",
           "request": {
             "name": "Solicita un crédito",
@@ -1647,7 +3078,7 @@
           },
           "response": [
             {
-              "id": "4a1cf16d-0d98-491f-b738-c715e999eea7",
+              "id": "0196f1f9-fe5b-4a4a-a866-2b4108a4dfa1",
               "name": "Solicitud creada, queda pendiente de revisión",
               "originalRequest": {
                 "url": {
@@ -1693,6 +3124,102 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "1f76bf2e-1a70-4654-8f07-b608050c0103",
+              "name": "Monto o plazo inválidos (plazo entre 1 y 120 meses)",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"5000.00\",\n  \"termMonths\": 12,\n  \"purpose\": \"libre inversión\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "fe3fb7bb-2951-47e4-bc42-16a3f16c451f",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"5000.00\",\n  \"termMonths\": 12,\n  \"purpose\": \"libre inversión\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -1713,7 +3240,7 @@
           }
         },
         {
-          "id": "50ebf90e-66d9-4207-a8d2-bff9f044c811",
+          "id": "f4b2e9b4-95db-4f01-a125-1de8ee13cf2e",
           "name": "Lista mis solicitudes",
           "request": {
             "name": "Lista mis solicitudes",
@@ -1734,7 +3261,8 @@
           },
           "response": [
             {
-              "id": "839ed127-51cb-4dd2-9772-8295ef81309c",
+              "id": "23b8dcda-893c-44b1-8e71-a783d60f1f0a",
+              "name": "Las solicitudes del usuario",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1771,6 +3299,46 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "d10b3058-c802-4649-a1db-5a547bba529d",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -1789,11 +3357,14 @@
           }
         },
         {
-          "id": "09604680-9e4f-43f9-b881-407678755060",
+          "id": "75fdb12b-60d0-4de7-8f84-078abd1dfca3",
           "name": "Cola de solicitudes por revisar",
           "request": {
             "name": "Cola de solicitudes por revisar",
-            "description": {},
+            "description": {
+              "content": "Incluye las que quedaron en approved_pending_disbursement esperando reintento.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "credits",
@@ -1811,8 +3382,90 @@
           },
           "response": [
             {
-              "id": "dd9e11dd-6fc3-4755-8e8e-33fb710a42d2",
-              "name": "Requiere rol analyst o admin",
+              "id": "fe209334-2c36-49ad-999e-e93fc7d40845",
+              "name": "Solicitudes pendientes",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    "pending"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "832897b6-39f4-46f0-868a-8c033abcd110",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    "pending"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "35339194-cab1-4c61-b83a-05c1b230c776",
+              "name": "El token es válido pero el rol no alcanza. Requiere analyst o admin.",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1870,11 +3523,14 @@
           }
         },
         {
-          "id": "50da2795-4f38-47f7-b203-8c13ea7a809d",
+          "id": "dc9040a8-92a0-4eb6-abc8-c164c147258b",
           "name": "Detalle de una solicitud",
           "request": {
             "name": "Detalle de una solicitud",
-            "description": {},
+            "description": {
+              "content": "Un analista ve cualquier solicitud; un usuario, sólo las suyas.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "credits",
@@ -1900,7 +3556,8 @@
           },
           "response": [
             {
-              "id": "a72afe39-e805-4023-8f8a-a0034308c1f7",
+              "id": "0cf858bb-1a82-4ab2-b6a9-df93f313baf9",
+              "name": "La solicitud",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -1946,6 +3603,153 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "48eaf9a6-cf35-4e8a-a75d-43b7d43f9a27",
+              "name": "El id no es un UUID válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "244ffe13-0bd4-419e-8507-b0618129e861",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "6a652b70-10c1-4770-9ad1-a6f48d16ca43",
+              "name": "No existe, o no es tuyo. Se responde igual en ambos casos: un 403 confirmaría que el recurso existe y es de otra persona.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -1964,7 +3768,7 @@
           }
         },
         {
-          "id": "d54c65f5-64b1-4497-9f4c-f99c7b2be417",
+          "id": "f8096f33-a4f3-462a-b73c-83a3a829cc77",
           "name": "Aprueba un crédito, genera su plan de cuotas y desembolsa a la wallet",
           "request": {
             "name": "Aprueba un crédito, genera su plan de cuotas y desembolsa a la wallet",
@@ -2013,8 +3817,8 @@
           },
           "response": [
             {
-              "id": "3d0ab8f4-1017-4682-b8f5-5a59bb09f1bd",
-              "name": "Aprobado y desembolsado",
+              "id": "348c1689-3e59-4735-ba17-af4c97f775b7",
+              "name": "Aprobado. El estado será \"disbursed\" si el dinero llegó a la wallet, o \"approved_pending_disbursement\" si el desembolso falló y quedó para reintento.",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2071,8 +3875,124 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "9590513c-16f6-4e63-967d-5d0b7892a8b0",
-              "name": "Requiere rol analyst o admin",
+              "id": "bcac7b01-5f1e-48d1-bbc1-45a4a794705b",
+              "name": "Tasa inválida, o monto aprobado mayor al solicitado",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "approve"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"interestRate\": \"0.0250\",\n  \"approvedAmount\": \"4500.00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "e92cf4da-9f52-43b0-8ed7-bae34ccdd657",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "approve"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"interestRate\": \"0.0250\",\n  \"approvedAmount\": \"4500.00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "2e284ada-e6a5-40c7-88e3-2406c8d01eb1",
+              "name": "El token es válido pero el rol no alcanza. Requiere analyst o admin.",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2129,8 +4049,66 @@
               "_postman_previewlanguage": "text"
             },
             {
-              "id": "1fd6ab7b-3af7-4f6f-8158-ddd1c287f094",
-              "name": "El crédito no está pendiente",
+              "id": "4c62ce35-6d7c-4646-8a91-0dc4e95cffd5",
+              "name": "El crédito no existe",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "approve"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"interestRate\": \"0.0250\",\n  \"approvedAmount\": \"4500.00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "fd167c9f-5ea0-46bc-b6b9-e1f77dbb2909",
+              "name": "El crédito ya no está pendiente de revisión",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2205,10 +4183,10 @@
           }
         },
         {
-          "id": "896ee13d-c0bb-49c7-867b-df49d5787d92",
-          "name": "Rechaza un crédito",
+          "id": "94903c17-0686-4374-946e-7f116e65d424",
+          "name": "Rechaza un crédito, guardando el motivo",
           "request": {
-            "name": "Rechaza un crédito",
+            "name": "Rechaza un crédito, guardando el motivo",
             "description": {},
             "url": {
               "path": [
@@ -2251,7 +4229,8 @@
           },
           "response": [
             {
-              "id": "7f14b309-9ad8-4c6f-b114-cfb53adb32e5",
+              "id": "0ed1f18d-2c1e-4d66-b911-9e5b961a807d",
+              "name": "Rechazado",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2306,6 +4285,296 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "2ce3d5f6-383f-4f45-9fa0-d627f0c3fe25",
+              "name": "Falta el motivo",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "reject"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Score crediticio insuficiente\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "7dcc0a95-d46a-4a00-a907-a8238c4a4db5",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "reject"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Score crediticio insuficiente\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "b995f321-87fc-4e03-82c0-0552dd467c18",
+              "name": "El token es válido pero el rol no alcanza. Requiere analyst o admin.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "reject"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Score crediticio insuficiente\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "8552f96c-ad19-40a7-8263-36aa314eec34",
+              "name": "El crédito no existe",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "reject"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Score crediticio insuficiente\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "05cbd665-9377-4f49-a09a-af4dd4113add",
+              "name": "El crédito ya no está pendiente de revisión",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    "applications",
+                    ":id",
+                    "reject"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Score crediticio insuficiente\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -2324,11 +4593,14 @@
           }
         },
         {
-          "id": "c27a259e-99fc-4c48-9a17-1a8d495d210d",
+          "id": "f4caa8fe-9758-49d5-a141-98de2f1ccd39",
           "name": "Plan de pagos del crédito",
           "request": {
             "name": "Plan de pagos del crédito",
-            "description": {},
+            "description": {
+              "content": "Sistema francés (cuota fija). La última cuota absorbe el residuo de redondeo, para que la suma del capital sea el principal exacto.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "credits",
@@ -2354,7 +4626,8 @@
           },
           "response": [
             {
-              "id": "a430e864-7535-4a77-ac5a-a8b8ce7e4d58",
+              "id": "4fb82269-44ef-440e-a154-003f0ac77201",
+              "name": "Las cuotas, en orden",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2400,6 +4673,153 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "888e4df6-fe89-4da5-9ed7-e58909e644ce",
+              "name": "El id no es un UUID válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "installments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "3f4434ee-c9da-4a09-b7e0-61fe8da2d539",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "installments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "16eba01a-b8d4-4ce1-b1b8-23b8260408b0",
+              "name": "No existe, o no es tuyo. Se responde igual en ambos casos: un 403 confirmaría que el recurso existe y es de otra persona.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "installments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -2419,7 +4839,7 @@
           }
         },
         {
-          "id": "e0424aa6-c7d4-43c2-ba77-352241687000",
+          "id": "10d39394-71f7-4cdb-bed2-0b7b95da8798",
           "name": "Paga una cuota desde una wallet propia",
           "request": {
             "name": "Paga una cuota desde una wallet propia",
@@ -2473,8 +4893,8 @@
           },
           "response": [
             {
-              "id": "7d70586d-eeb5-475d-97bb-fff491d0851f",
-              "name": "Fondos insuficientes en la wallet",
+              "id": "189f9e7a-653f-4ee8-9402-d89f039b8a8f",
+              "name": "Cuota pagada",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2515,7 +4935,322 @@
                 "method": "POST",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"walletId\": \"af080231-73eb-1158-c011-6d0f593ef398\",\n  \"installmentNumber\": 9239.428621863184\n}",
+                  "raw": "{\n  \"walletId\": \"52893b0e-9b60-0125-f406-95497bfb4d07\",\n  \"installmentNumber\": 2159.4456184965684\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "2db408da-600b-4cb7-b1e3-b63ef1102376",
+              "name": "Datos inválidos, o falta la cabecera Idempotency-Key (es obligatoria)",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "payments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por pago. Un reintento no cobra la cuota dos veces.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"walletId\": \"52893b0e-9b60-0125-f406-95497bfb4d07\",\n  \"installmentNumber\": 2159.4456184965684\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "0d960de1-9846-4e99-a76e-72e3f0592f89",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "payments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por pago. Un reintento no cobra la cuota dos veces.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"walletId\": \"52893b0e-9b60-0125-f406-95497bfb4d07\",\n  \"installmentNumber\": 2159.4456184965684\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "608788b3-25d7-4527-8d4b-d6b7f05789e3",
+              "name": "La wallet no existe o no es tuya",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "payments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por pago. Un reintento no cobra la cuota dos veces.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"walletId\": \"52893b0e-9b60-0125-f406-95497bfb4d07\",\n  \"installmentNumber\": 2159.4456184965684\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "822ba9df-eadb-489e-b776-953dec8eda8a",
+              "name": "El crédito no admite pagos en su estado actual, o la cuota ya está pagada",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "payments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por pago. Un reintento no cobra la cuota dos veces.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"walletId\": \"52893b0e-9b60-0125-f406-95497bfb4d07\",\n  \"installmentNumber\": 2159.4456184965684\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "fa438738-65a5-417a-ac68-ccbd048616bc",
+              "name": "Fondos insuficientes. El mensaje viene de la función PL/pgSQL e incluye el saldo real y el monto requerido.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "payments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por pago. Un reintento no cobra la cuota dos veces.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"walletId\": \"52893b0e-9b60-0125-f406-95497bfb4d07\",\n  \"installmentNumber\": 2159.4456184965684\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2525,6 +5260,69 @@
               },
               "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
               "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "f6cd8515-67d2-4d9d-a2bb-2b3adf5abb27",
+              "name": "Demasiadas peticiones",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits",
+                    ":id",
+                    "payments"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "disabled": false,
+                      "type": "any",
+                      "value": "string",
+                      "key": "id",
+                      "description": "(Required) "
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  },
+                  {
+                    "disabled": false,
+                    "description": "(Required) UUID v4 único por pago. Un reintento no cobra la cuota dos veces.",
+                    "key": "Idempotency-Key",
+                    "value": "string"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"walletId\": \"52893b0e-9b60-0125-f406-95497bfb4d07\",\n  \"installmentNumber\": 2159.4456184965684\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
               "header": [
                 {
                   "key": "Content-Type",
@@ -2555,7 +5353,7 @@
       "event": []
     },
     {
-      "id": "c37c1283-7085-483c-8224-a83d675ec563",
+      "id": "6fff93a8-2698-43cd-a5ad-1b7d3ec236aa",
       "name": "reports",
       "description": {
         "content": "",
@@ -2563,11 +5361,14 @@
       },
       "item": [
         {
-          "id": "824bf57c-9975-44f6-977e-ed3660e695d5",
+          "id": "a7e8bdf2-9139-45a5-9ed3-20ed10225a8c",
           "name": "Ejercicio 2.1 — balance por usuario con todas sus wallets",
           "request": {
             "name": "Ejercicio 2.1 — balance por usuario con todas sus wallets",
-            "description": {},
+            "description": {
+              "content": "Los usuarios sin wallets salen con 0, no desaparecen del reporte.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "reports",
@@ -2584,8 +5385,88 @@
           },
           "response": [
             {
-              "id": "28cd268d-49df-4745-a25c-fb5007e031e4",
-              "name": "Requiere rol analyst o admin",
+              "id": "6dc6e4aa-2d80-4b52-bfd9-07f40e0f5ef7",
+              "name": "Una fila por usuario",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "balance-por-usuario"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "66e51773-cb0a-4c6c-b4ca-0cc23922824d",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "balance-por-usuario"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "b48bf9b1-6fe6-437a-81c8-fdcc3b2ca216",
+              "name": "El token es válido pero el rol no alcanza. Requiere analyst o admin.",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2642,11 +5523,14 @@
           }
         },
         {
-          "id": "9e3ce688-aad9-48da-8c9a-1665fd63fde2",
+          "id": "d0ba86e2-4932-4894-b4db-d870dd953619",
           "name": "Ejercicio 2.2 — volumen mensual por tipo y crecimiento contra el mes anterior",
           "request": {
             "name": "Ejercicio 2.2 — volumen mensual por tipo y crecimiento contra el mes anterior",
-            "description": {},
+            "description": {
+              "content": "El crecimiento sale de LAG() particionado por tipo. El mes más antiguo de cada tipo devuelve null: no hay contra qué compararlo.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "reports",
@@ -2663,7 +5547,8 @@
           },
           "response": [
             {
-              "id": "b0e14589-68eb-4ad8-9e6b-2b27e661fd2d",
+              "id": "98177a48-5efc-437f-978d-c0433a24dfa5",
+              "name": "Una fila por mes y tipo",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2700,6 +5585,86 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "16ce6a39-4a10-48ea-b3a5-869d33b5445c",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "transacciones-mensuales"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "fdc4669f-4547-414c-8610-c07de291f807",
+              "name": "El token es válido pero el rol no alcanza. Requiere analyst o admin.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "transacciones-mensuales"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -2718,11 +5683,14 @@
           }
         },
         {
-          "id": "2487b988-55f4-4c45-9cbb-fe25f40f1125",
+          "id": "b34bc4b7-afc7-4d23-8f5b-9335287b969a",
           "name": "Ejercicio 2.3 — montos por estado y porcentaje de morosidad",
           "request": {
             "name": "Ejercicio 2.3 — montos por estado y porcentaje de morosidad",
-            "description": {},
+            "description": {
+              "content": "Cuenta como moroso tanto la cuota marcada overdue como la pending ya vencida: una cuota no se marca vencida sola, y mirar sólo el estado subreporta.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "reports",
@@ -2739,7 +5707,8 @@
           },
           "response": [
             {
-              "id": "8f5df73f-a04f-4c9d-be3e-cc7e4e195a26",
+              "id": "6949906d-8d33-4e8f-8875-3b6623dd5bd7",
+              "name": "Una fila por estado de crédito",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2776,6 +5745,86 @@
               "body": "",
               "cookie": [],
               "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "d11063b8-0812-4c9b-bed8-8ebfaef25a4c",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "dashboard-creditos"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "d9a704c2-6ccf-46f9-93f6-b6bc44659d88",
+              "name": "El token es válido pero el rol no alcanza. Requiere analyst o admin.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "dashboard-creditos"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
             }
           ],
           "event": [
@@ -2794,11 +5843,14 @@
           }
         },
         {
-          "id": "2d38ceda-9585-469f-9fd4-a69224ef3942",
+          "id": "13b22480-5f04-4044-8117-2d82506b8826",
           "name": "Ejercicio 2.4 — ranking de usuarios por comportamiento de pago",
           "request": {
             "name": "Ejercicio 2.4 — ranking de usuarios por comportamiento de pago",
-            "description": {},
+            "description": {
+              "content": "Ordena por puntualidad observada, no por score: el score es un dato de entrada, y ordenar por él sería reportar lo que ya sabíamos.",
+              "type": "text/plain"
+            },
             "url": {
               "path": [
                 "reports",
@@ -2815,7 +5867,8 @@
           },
           "response": [
             {
-              "id": "850a5217-0301-4300-a1db-9841655de04d",
+              "id": "437683d6-36ad-4bf8-a8e2-4125accb3fa4",
+              "name": "Ranking de usuarios con crédito aprobado",
               "originalRequest": {
                 "url": {
                   "path": [
@@ -2843,6 +5896,86 @@
               },
               "status": "OK",
               "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "47ff6a6c-01b1-48ef-9355-cf9279765037",
+              "name": "Falta el token de acceso o no es válido",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "comportamiento-crediticio"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "body": "",
+              "cookie": [],
+              "_postman_previewlanguage": "text"
+            },
+            {
+              "id": "ce5b7ce2-f14a-4b51-9a93-da4f92bc8a50",
+              "name": "El token es válido pero el rol no alcanza. Requiere analyst o admin.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "reports",
+                    "comportamiento-crediticio"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Forbidden",
+              "code": 403,
               "header": [
                 {
                   "key": "Content-Type",
@@ -2882,7 +6015,7 @@
     }
   ],
   "info": {
-    "_postman_id": "f67d15f5-c8ae-486c-b786-ea936a6a994e",
+    "_postman_id": "0e8c5655-d4d6-46dc-8327-7fd381f4c7ff",
     "name": "Wallet + Crédito",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Generada desde el OpenAPI del gateway con scripts/generate-postman.js.\n\nEl token se captura solo: corre \"Registro\" o \"Login\" y el resto de peticiones ya van autenticadas. No hace falta copiar nada a mano.\n\nRequiere el stack arriba: npm run stack:up"

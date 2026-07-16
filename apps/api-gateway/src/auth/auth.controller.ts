@@ -22,6 +22,7 @@ import {
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { Public } from '../common/decorators/public.decorator';
 import { SoloLimiteGlobal } from '../common/decorators/throttle-global.decorator';
+import { ApiAutenticado } from '../common/decorators/api-responses.decorator';
 
 @ApiTags('auth')
 // Por defecto sólo el límite general. Los throttlers de 5 intentos/15min
@@ -34,7 +35,12 @@ export class AuthController {
 
   @Public()
   @Post('register')
-  @ApiOperation({ summary: 'Registra un usuario y devuelve sus tokens' })
+  @ApiOperation({
+    summary: 'Registra un usuario y devuelve sus tokens',
+    description:
+      'El rol siempre es "user": mandar "role" en el cuerpo devuelve 400. Promover a ' +
+      'analyst o admin es una operación administrativa, no de autoservicio.',
+  })
   @ApiResponse({ status: 201, description: 'Usuario creado' })
   @ApiResponse({ status: 400, description: 'Datos inválidos' })
   @ApiResponse({ status: 409, description: 'El email o documento ya existe' })
@@ -54,10 +60,19 @@ export class AuthController {
     'login-ip': { limit: 5, ttl: 15 * 60 * 1000 },
     'login-email': { limit: 5, ttl: 15 * 60 * 1000 },
   })
-  @ApiOperation({ summary: 'Autentica y devuelve tokens' })
+  @ApiOperation({
+    summary: 'Autentica y devuelve tokens',
+    description:
+      'Responde igual ante email inexistente y contraseña incorrecta: distinguirlos ' +
+      'convertiría el login en un oráculo que confirma qué cuentas existen.',
+  })
   @ApiResponse({ status: 200, description: 'Autenticado' })
+  @ApiResponse({ status: 400, description: 'Datos inválidos' })
   @ApiResponse({ status: 401, description: 'Credenciales inválidas' })
-  @ApiResponse({ status: 429, description: 'Demasiados intentos' })
+  @ApiResponse({
+    status: 429,
+    description: 'Demasiados intentos. Límite de 5 por IP y 5 por cuenta cada 15 minutos.',
+  })
   login(@Body() dto: LoginDto): Promise<AuthResponse> {
     return firstValueFrom(this.auth.send<AuthResponse>(AUTH_PATTERNS.LOGIN, dto));
   }
@@ -65,8 +80,16 @@ export class AuthController {
   @Public()
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Rota el refresh token y emite un access nuevo' })
-  @ApiResponse({ status: 401, description: 'Refresh token inválido o expirado' })
+  @ApiOperation({
+    summary: 'Rota el refresh token y emite un access nuevo',
+    description:
+      'La rotación es lo que hace visible un robo: al usar el refresh token, el ' +
+      'anterior queda revocado. Si alguien lo robó y lo usa, el legítimo deja de ' +
+      'funcionar y el titular se entera.',
+  })
+  @ApiResponse({ status: 200, description: 'Tokens nuevos' })
+  @ApiResponse({ status: 400, description: 'El refresh token no tiene el formato esperado' })
+  @ApiResponse({ status: 401, description: 'Refresh token inválido, expirado o ya usado' })
   refresh(@Body() dto: RefreshDto): Promise<AuthTokens> {
     return firstValueFrom(
       this.auth.send<AuthTokens>(AUTH_PATTERNS.REFRESH, { refreshToken: dto.refreshToken }),
@@ -75,8 +98,9 @@ export class AuthController {
 
   @Get('me')
   @ApiBearerAuth()
+  @ApiAutenticado()
   @ApiOperation({ summary: 'Devuelve el usuario del token' })
-  @ApiResponse({ status: 401, description: 'Falta el token o no es válido' })
+  @ApiResponse({ status: 200, description: 'El usuario autenticado, sin datos sensibles' })
   me(@CurrentUser() user: JwtPayload): Promise<PublicUser> {
     return firstValueFrom(this.auth.send<PublicUser>(AUTH_PATTERNS.FIND_BY_ID, { id: user.sub }));
   }
@@ -84,7 +108,15 @@ export class AuthController {
   @Post('logout')
   @HttpCode(HttpStatus.OK)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Revoca todos los refresh tokens del usuario' })
+  @ApiAutenticado()
+  @ApiOperation({
+    summary: 'Revoca todos los refresh tokens del usuario',
+    description:
+      'El access token sigue siendo válido hasta que expira (15 min): un JWT no se ' +
+      'puede revocar sin consultar estado en cada petición, que es justo lo que un ' +
+      'JWT viene a evitar. Lo que se corta es la renovación.',
+  })
+  @ApiResponse({ status: 200, description: 'Sesiones cerradas' })
   logout(@CurrentUser('sub') userId: string): Promise<{ ok: true }> {
     return firstValueFrom(this.auth.send<{ ok: true }>(AUTH_PATTERNS.LOGOUT, { userId }));
   }
