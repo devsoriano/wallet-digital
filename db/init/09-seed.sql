@@ -6,13 +6,23 @@
 -- ve roto aunque el SQL sea correcto. Por eso hay 6 meses de historia con
 -- volumen creciente, y créditos en todos los estados incluidos los morosos.
 
--- 20 usuarios: 1 admin, 1 analista, 18 normales.
--- El hash es Argon2id de 'Password123!' — el mismo para todos, es un seed.
+-- 20 usuarios: 1 admin, 1 analista, 18 normales. Todos con la contraseña
+-- 'Password123!', para que el evaluador pueda entrar con cualquiera.
+--
+-- El hash es Argon2id REAL, generado y verificado con argon2.verify() antes de
+-- pegarlo aquí. La primera versión llevaba un hash inventado que parecía
+-- correcto: tenía el formato exacto, nadie fallaba al insertarlo, y los 20
+-- usuarios eran simplemente incapaces de autenticarse. Un dato de prueba que
+-- miente es peor que no tenerlo.
+--
+-- Compartir el hash entre los 20 es deliberado: es un seed de desarrollo, no
+-- producción. Sale del repo con db/init, así que la contraseña es pública por
+-- diseño.
 INSERT INTO auth.users
   (email, password_hash, first_name, last_name, document_type, document_number, phone, birth_date, role)
 SELECT
   'user' || i || '@fintech.test',
-  '$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHR2YWx1ZQ$3P8pT0kJ8xW1YqZ5mR2nK7vL9sD4fG6hJ0kL2mN4oP8',
+  '$argon2id$v=19$m=65536,t=3,p=4$P57ajTPcE9GPh7NcKb+45g$V7cP8Hfli6uyDjuTgZr8VrEyjzHfxsvoNpwC3UzYw7g',
   'Nombre' || i,
   'Apellido' || i,
   'CC',

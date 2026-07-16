@@ -106,6 +106,33 @@ export class CreditsController {
     );
   }
 
+  @Patch('applications/:id/retry-disbursement')
+  @Roles('analyst', 'admin')
+  @ApiSoloAnalista()
+  @ApiOperation({
+    summary: 'Reintenta el desembolso de un crédito que quedó a medias',
+    description:
+      'Cierra la saga. Cuando el desembolso falla —el usuario no tenía wallet, ' +
+      'wallet-service no respondió—, el crédito queda en ' +
+      'approved_pending_disbursement en vez de revertir la aprobación. Esta ruta ' +
+      'lo empuja de nuevo.\n\n' +
+      'Es seguro llamarla las veces que haga falta: la llave de idempotencia del ' +
+      'desembolso es el id del crédito, así que si un intento anterior llegó a ' +
+      'mover el dinero, este devuelve aquella transacción en vez de desembolsar ' +
+      'otra vez.',
+  })
+  @ApiResponse({ status: 200, description: 'Desembolsado, o de nuevo pendiente si volvió a fallar' })
+  @ApiResponse({ status: 404, description: 'El crédito no existe' })
+  @ApiResponse({
+    status: 409,
+    description: 'El crédito no está pendiente de desembolso',
+  })
+  retryDisbursement(@Param('id', ParseUUIDPipe) creditId: string): Promise<PublicCredit> {
+    return firstValueFrom(
+      this.credit.send<PublicCredit>(CREDIT_PATTERNS.RETRY_DISBURSEMENT, { creditId }),
+    );
+  }
+
   @Patch('applications/:id/reject')
   @Roles('analyst', 'admin')
   @ApiSoloAnalista()

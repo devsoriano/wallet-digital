@@ -4,6 +4,7 @@ export const CREDIT_PATTERNS = {
   FIND_ONE: 'credit.find_one',
   FIND_PENDING: 'credit.find_pending',
   APPROVE: 'credit.approve',
+  RETRY_DISBURSEMENT: 'credit.retry_disbursement',
   REJECT: 'credit.reject',
   INSTALLMENTS: 'credit.installments',
   PAY: 'credit.pay',

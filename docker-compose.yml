@@ -90,6 +90,17 @@ services:
       <<: *entorno-comun
       AUTH_DB_USER: auth_svc
       AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD}
+      HEALTH_PORT: 3001
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://localhost:3001/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   wallet-service:
     <<: *servicio-comun
@@ -103,6 +114,17 @@ services:
       <<: *entorno-comun
       WALLET_DB_USER: wallet_svc
       WALLET_DB_PASSWORD: ${WALLET_DB_PASSWORD}
+      HEALTH_PORT: 3002
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://localhost:3002/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   credit-service:
     <<: *servicio-comun
@@ -118,6 +140,17 @@ services:
       CREDIT_DB_PASSWORD: ${CREDIT_DB_PASSWORD}
       REPORTING_DB_USER: reporting_svc
       REPORTING_DB_PASSWORD: ${REPORTING_DB_PASSWORD}
+      HEALTH_PORT: 3003
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://localhost:3003/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   api-gateway:
     <<: *servicio-comun
@@ -134,12 +167,31 @@ services:
     # rabbit: no tienen puerto que atacar.
     ports:
       - "3000:3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://localhost:3000/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    # El gateway espera a que los tres dominios estén sanos: si arranca antes,
+    # acepta peticiones que nadie va a contestar y el cliente ve un timeout en
+    # vez de un arranque ordenado.
     depends_on:
       postgres:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+      wallet-service:
+        condition: service_healthy
+      credit-service:
         condition: service_healthy
 
 volumes:

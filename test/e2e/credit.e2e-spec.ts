@@ -264,6 +264,73 @@ describe('saga de desembolso', () => {
   });
 
   /**
+   * Cierra la saga. Antes este endpoint no existía: el método estaba escrito, el
+   * estado documentado como "punto de reintento"... y ninguna ruta lo invocaba.
+   * Un crédito que cayera en approved_pending_disbursement se quedaba ahí para
+   * siempre. Había un test que verificaba que se llegaba a ese estado, pero
+   * ninguno que saliera de él.
+   */
+  test('el reintento rescata un crédito que quedó pendiente de desembolso', async () => {
+    const { token } = await registrar();
+    const analista = await crearAnalista();
+    const credito = await solicitar(token, '2000.00');
+
+    // Sin wallet: el desembolso no tiene destino.
+    const aprobado = await json(
+      await req('PATCH', `/credits/applications/${credito}/approve`, {
+        token: analista,
+        body: { interestRate: '0.0200' },
+      }),
+    );
+    expect(aprobado.status).toBe('approved_pending_disbursement');
+
+    // El usuario crea la wallet que le faltaba.
+    const w = await crearWallet(token);
+    expect(await saldo(token, w)).toBe('0.0000');
+
+    const res = await req('PATCH', `/credits/applications/${credito}/retry-disbursement`, {
+      token: analista,
+    });
+
+    expect(res.status).toBe(200);
+    expect((await json(res)).status).toBe('disbursed');
+    expect(await saldo(token, w)).toBe('2000.0000');
+  });
+
+  test('reintentar un crédito ya desembolsado devuelve 409 y no duplica', async () => {
+    const { token } = await registrar();
+    const w = await crearWallet(token);
+    const analista = await crearAnalista();
+    const credito = await solicitar(token, '1500.00');
+
+    await req('PATCH', `/credits/applications/${credito}/approve`, {
+      token: analista,
+      body: { interestRate: '0.0200' },
+    });
+    expect(await saldo(token, w)).toBe('1500.0000');
+
+    const res = await req('PATCH', `/credits/applications/${credito}/retry-disbursement`, {
+      token: analista,
+    });
+
+    expect(res.status).toBe(409);
+    expect(await saldo(token, w)).toBe('1500.0000');
+  });
+
+  test('un usuario normal no puede forzar un reintento', async () => {
+    const { token } = await registrar();
+    const analista = await crearAnalista();
+    const credito = await solicitar(token);
+    await req('PATCH', `/credits/applications/${credito}/approve`, {
+      token: analista,
+      body: { interestRate: '0.0200' },
+    });
+
+    const res = await req('PATCH', `/credits/applications/${credito}/retry-disbursement`, { token });
+    expect(res.status).toBe(403);
+  });
+
+  /**
    * La llave de idempotencia del desembolso es el public_id del crédito:
    * determinista. Si el primer intento movió el dinero y se perdió la
    * respuesta, el segundo devuelve aquella transacción en vez de desembolsar

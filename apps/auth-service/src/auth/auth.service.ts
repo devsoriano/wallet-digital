@@ -31,6 +31,19 @@ const ARGON2_OPTIONS: argon2.Options = {
   parallelism: 4,
 };
 
+/**
+ * Hash de descarte para igualar tiempos cuando el email no existe.
+ *
+ * Sin esto, "email inexistente" responde en microsegundos y "contraseña
+ * incorrecta" tarda ~40ms: la diferencia le dice al atacante qué cuentas
+ * existen, y el mensaje idéntico deja de servir de nada.
+ *
+ * Es un hash REAL (de una contraseña que nadie conoce), no uno inventado: así
+ * argon2 hace el trabajo criptográfico completo antes de rechazarlo, que es
+ * justamente lo que se busca gastar.
+ */
+const HASH_DESCARTE = '$argon2id$v=19$m=65536,t=3,p=4$P57ajTPcE9GPh7NcKb+45g$V7cP8Hfli6uyDjuTgZr8VrEyjzHfxsvoNpwC3UzYw7g';
+
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
@@ -71,12 +84,8 @@ export class AuthService {
       new RpcException({ status: 401, message: 'Credenciales inválidas' });
 
     if (!user) {
-      // Se verifica contra un hash de descarte igualmente, para que el tiempo
-      // de respuesta no delate si el email existe.
-      await argon2.verify(
-        '$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHR2YWx1ZQ$3P8pT0kJ8xW1YqZ5mR2nK7vL9sD4fG6hJ0kL2mN4oP8',
-        dto.password,
-      ).catch(() => false);
+      // Se gasta el mismo tiempo que costaría verificar una contraseña real.
+      await argon2.verify(HASH_DESCARTE, dto.password).catch(() => false);
       throw credencialesInvalidas();
     }
 

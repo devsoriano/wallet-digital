@@ -91,6 +91,25 @@ describe('seed', () => {
     expect(rows[0].pagos).toBeGreaterThan(0);
   });
 
+  /**
+   * El seed sirve para entrar, no sólo para llenar tablas.
+   *
+   * La primera versión llevaba un password_hash inventado: tenía el formato
+   * exacto de Argon2id, el INSERT no se quejaba, los reportes salían preciosos
+   * y los 20 usuarios eran incapaces de autenticarse. Nadie se enteraba hasta
+   * intentar el login.
+   */
+  test('el hash de los usuarios es un Argon2id real que verifica Password123!', async () => {
+    const argon2 = await import('argon2');
+    const { rows } = await pool.query<{ password_hash: string }>(
+      "SELECT password_hash FROM auth.users WHERE email = 'user5@fintech.test'",
+    );
+
+    expect(rows).toHaveLength(1);
+    expect(await argon2.verify(rows[0].password_hash, 'Password123!')).toBe(true);
+    expect(await argon2.verify(rows[0].password_hash, 'OtraCosa123')).toBe(false);
+  });
+
   test('todo crédito con plan tiene sus cuotas completas', async () => {
     const { rows } = await pool.query(`
       SELECT COUNT(*)::INT AS incompletos

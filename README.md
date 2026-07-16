@@ -93,13 +93,21 @@ el desembolso falla, la aprobación **no se revierte**: queda en
 `approved_pending_disbursement` y se reintenta. Aprobar es una decisión de
 negocio ya tomada; desembolsar es mecánica reintentable.
 
-Para probar los endpoints de analista, promueve tu usuario:
+### Usuarios de prueba
 
-```sql
-UPDATE auth.users SET role = 'analyst' WHERE email = 'tu@correo.test';
-```
+El seed trae 20 usuarios listos, todos con la contraseña `Password123!`:
 
-Y vuelve a hacer login: el rol viaja dentro del JWT.
+| Email | Rol | Para qué |
+|---|---|---|
+| `user1@fintech.test` | `admin` | Aprobar créditos, ver reportes |
+| `user2@fintech.test` | `analyst` | Aprobar créditos, ver reportes |
+| `user3..20@fintech.test` | `user` | Solicitar créditos, mover dinero |
+
+Todos vienen con 6 meses de movimientos y créditos en los 8 estados, así que los
+reportes tienen algo que enseñar desde el primer arranque.
+
+El registro por API siempre crea rol `user`: mandar `"role"` en el cuerpo devuelve
+`400`. Promover a alguien es una operación administrativa, no de autoservicio.
 
 ## Arquitectura
 
@@ -155,7 +163,13 @@ SELECT * FROM wallet.reconciliar();
 
 ## Estado
 
-**124 tests** en verde: 54 de la capa de datos, 70 e2e contra el stack real.
+**191 tests** en verde: 63 unitarios, 55 de la capa de datos, 73 e2e contra el stack real.
+
+Cobertura de la lógica de negocio: **95% statements, 89% branches, 97% lines**
+(`npm run test:cov`). Se mide sólo sobre los tres servicios de dominio: los tests
+de datos y e2e corren contra el código que vive **dentro de los contenedores**,
+otro proceso, y Jest no puede instrumentarlo. Medir el proyecto entero daría ~9%
+y sugeriría que no hay tests, cuando son precisamente los que más confianza dan.
 
 - [x] Esquema, roles y aislamiento por `GRANT`
 - [x] Las 3 funciones del Ejercicio 3 + trigger + reconciliación

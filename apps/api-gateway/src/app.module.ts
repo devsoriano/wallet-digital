@@ -19,6 +19,7 @@ import { WalletsController } from './wallet/wallets.controller';
 import { TransactionsController } from './wallet/transactions.controller';
 import { CreditsController } from './credit/credits.controller';
 import { ReportsController } from './reports/reports.controller';
+import { GatewayHealthController } from './common/health.controller';
 import { JwtStrategy } from './common/jwt.strategy';
 import { JwtAuthGuard } from './common/guards/jwt.guard';
 import { RolesGuard } from './common/guards/roles.guard';
@@ -100,6 +101,7 @@ import { SmartThrottlerGuard } from './common/guards/throttler.guard';
     TransactionsController,
     CreditsController,
     ReportsController,
+    GatewayHealthController,
   ],
   providers: [
     JwtStrategy,

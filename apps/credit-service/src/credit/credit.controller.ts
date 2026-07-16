@@ -36,6 +36,11 @@ export class CreditController {
     return this.credit.approve(p.creditId, p.dto, p.approvedBy);
   }
 
+  @MessagePattern(CREDIT_PATTERNS.RETRY_DISBURSEMENT)
+  retryDisbursement(@Payload() p: { creditId: string }) {
+    return this.credit.retryDisbursement(p.creditId);
+  }
+
   @MessagePattern(CREDIT_PATTERNS.REJECT)
   reject(@Payload() p: { creditId: string; reason: string; rejectedBy: string }) {
     return this.credit.reject(p.creditId, p.reason, p.rejectedBy);
