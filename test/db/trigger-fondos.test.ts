@@ -1,7 +1,7 @@
-import { pool, resetDb, crearWallet, U1 } from './helpers';
+import { pool, resetDb, crearWallet, limpiarYCerrar, U1 } from './helpers';
 
 beforeEach(resetDb);
-afterAll(() => pool.end());
+afterAll(limpiarYCerrar);
 
 /**
  * El examen pide la función que verifica balances Y el trigger que impide

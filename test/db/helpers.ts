@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { Pool } from 'pg';
 
 /**
@@ -25,6 +27,33 @@ export const pool = new Pool({
 
 export async function resetDb(): Promise<void> {
   await pool.query('TRUNCATE wallet.transactions, wallet.wallets RESTART IDENTITY CASCADE');
+}
+
+/**
+ * Deja la base como recién levantada: trunca todo y vuelve a correr el seed.
+ *
+ * Toda suite que trunque tablas debe llamarla en afterAll. Sin esto, los tests
+ * que leen el seed (seed.test.ts, reportes.test.ts) pasan o fallan según el
+ * orden en que jest decida correr los archivos — y ese orden no es un contrato,
+ * cambia al renombrar un archivo o al variar los tiempos en CI.
+ *
+ * El que ensucia, limpia. Así cada suite es independiente del resto.
+ */
+export async function restaurarSeed(): Promise<void> {
+  await pool.query(`
+    TRUNCATE auth.users, auth.refresh_tokens,
+             wallet.wallets, wallet.transactions,
+             credit.credit_profiles, credit.credit_applications,
+             credit.installments, credit.payments
+    RESTART IDENTITY CASCADE
+  `);
+  await pool.query(readFileSync(join('db', 'init', '09-seed.sql'), 'utf8'));
+}
+
+/** Restaura el seed y cierra el pool. Para el afterAll de las suites destructivas. */
+export async function limpiarYCerrar(): Promise<void> {
+  await restaurarSeed();
+  await pool.end();
 }
 
 export async function crearWallet(userId: string, balance: string): Promise<number> {

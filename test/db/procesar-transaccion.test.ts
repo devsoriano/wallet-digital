@@ -1,7 +1,7 @@
-import { pool, resetDb, crearWallet, saldo, U1, U2 } from './helpers';
+import { pool, resetDb, crearWallet, saldo, limpiarYCerrar, U1, U2 } from './helpers';
 
 beforeEach(resetDb);
-afterAll(() => pool.end());
+afterAll(limpiarYCerrar);
 
 const procesar = (origen: number | null, destino: number | null, monto: string, tipo: string) =>
   pool.query('SELECT wallet.procesar_transaccion($1,$2,$3,$4)', [origen, destino, monto, tipo]);

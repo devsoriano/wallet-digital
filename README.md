@@ -1,0 +1,116 @@
+# Wallet Digital + Sistema de Crédito
+
+Prueba técnica backend: plataforma que combina wallet digital y sistema de
+crédito, con PostgreSQL, funciones PL/pgSQL y API REST sobre microservicios
+NestJS.
+
+## Arranque
+
+Requiere Docker. Nada más.
+
+```bash
+cp .env.example .env     # ajusta las contraseñas si quieres
+npm install
+npm run db:up
+npm test
+```
+
+La base se construye sola: la imagen oficial de PostgreSQL ejecuta todo
+`db/init/*.sql` en orden al primer arranque. No hay que restaurar ningún dump —
+el SQL versionado **es** la fuente de verdad, y la base se deriva de él.
+
+## Qué mirar
+
+| | Dónde |
+|---|---|
+| Base de datos (UI web) | http://localhost:8080 — Adminer |
+| Colas | http://localhost:15672 — RabbitMQ (`guest`/`guest`) |
+| API | http://localhost:3000/docs — Swagger *(pendiente: Plan 2)* |
+
+Credenciales de Adminer: sistema `PostgreSQL`, servidor `postgres`, usuario
+`postgres`, contraseña `postgres_dev_only`, base `fintech`.
+
+## Comandos
+
+```bash
+npm test              # toda la suite contra postgres real
+npm run test:watch    # re-corre lo que tocas
+npm test -- procesar  # filtra por nombre
+
+npm run db:up         # levanta y espera a que postgres responda
+npm run db:reset      # borra el volumen y reconstruye desde db/init
+npm run db:psql       # consola SQL
+npm run db:down       # baja los contenedores (los datos sobreviven)
+```
+
+Los tests corren contra PostgreSQL real, no mocks. Si ves `ECONNREFUSED`, la
+base no está arriba: `npm run db:up`.
+
+## Entregables por ejercicio
+
+| Ejercicio | Dónde |
+|---|---|
+| **1** — Modelado | `db/init/0[1-4]*.sql` · [docs/ER.md](docs/ER.md) · [docs/decisiones.md](docs/decisiones.md) |
+| **2** — Consultas avanzadas | `db/queries/*.sql` |
+| **3** — Funciones y triggers | `db/init/05-functions.sql` · `db/init/06-triggers.sql` |
+| **4** — API REST | *(pendiente: Planes 2–4)* |
+
+## Arquitectura
+
+```
+                    ┌──────────────┐
+   cliente ────────▶│ api-gateway  │  :3000  JWT · rate limit · Swagger
+                    └──────┬───────┘
+                           │  RabbitMQ (RPC + eventos)
+          ┌────────────────┼────────────────┐
+          ▼                ▼                ▼
+   ┌────────────┐   ┌────────────┐   ┌────────────┐
+   │auth-service│   │wallet-svc  │   │credit-svc  │
+   └─────┬──────┘   └─────┬──────┘   └─────┬──────┘
+         │ schema auth    │ schema wallet  │ schema credit
+         └────────────────┼────────────────┘
+                          ▼
+                 ┌──────────────────┐      ┌─────────┐
+                 │  postgres:16     │      │ redis:7 │
+                 └──────────────────┘      └─────────┘
+```
+
+Los tres servicios comparten **instancia**, no **datos**: cada uno se conecta con
+su propio usuario de PostgreSQL y sólo alcanza su schema. Si `wallet_svc` intenta
+leer `credit`, el motor lo rechaza con `42501`. Hay tests que lo comprueban.
+
+El razonamiento completo está en [docs/decisiones.md](docs/decisiones.md); el
+diseño en [docs/superpowers/specs/](docs/superpowers/specs/).
+
+## Probarlo a mano
+
+```sql
+-- Mueve dinero
+SELECT wallet.procesar_transaccion(1, 2, 250.00, 'transfer');
+
+-- Pide más de lo que hay: la función lo para
+SELECT wallet.procesar_transaccion(1, 2, 999999.00, 'transfer');
+-- ERROR: Fondos insuficientes en wallet 1 (WL001)
+
+-- Sáltate la función: el trigger te para igual
+INSERT INTO wallet.transactions (wallet_id, type, amount, balance_after)
+VALUES (1, 'withdrawal', 999999.00, -999249.00);
+-- ERROR: el movimiento deja saldo -999249.0000 (WL001)
+
+-- Los saldos cuadran con el libro (vacío = todo bien)
+SELECT * FROM wallet.reconciliar();
+```
+
+## Estado
+
+Capa de datos completa y verificada: **54 tests** en verde.
+
+- [x] Esquema, roles y aislamiento por `GRANT`
+- [x] Las 3 funciones del Ejercicio 3 + trigger + reconciliación
+- [x] Seed de 6 meses con créditos en todos los estados
+- [x] Los 4 reportes del Ejercicio 2
+- [x] ER y decisiones de diseño
+- [ ] auth-service + gateway (JWT, roles)
+- [ ] wallet-service (idempotencia por API)
+- [ ] credit-service (saga de desembolso)
+- [ ] Colección Postman
