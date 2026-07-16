@@ -128,3 +128,79 @@ $$ LANGUAGE sql STABLE;
 COMMENT ON FUNCTION wallet.reconciliar IS
   'Audita la desviación entre el saldo materializado y el libro. El precio de '
   'materializar el balance es poder demostrar que sigue cuadrando.';
+
+
+-- Plan de pagos. Ejercicio 3.3 del examen.
+--
+--   CR001  el crédito no está aprobado   -> 409
+--   CR002  el plan ya existe             -> 409
+--   CR003  el crédito no existe          -> 404
+--
+-- Sistema francés (cuota fija):  cuota = P · i / (1 − (1+i)^−n)
+--
+-- Todo en NUMERIC. En dinero, FLOAT es un bug con fecha de vencimiento.
+CREATE OR REPLACE FUNCTION credit.generar_plan_pagos(credito_id INTEGER)
+RETURNS VOID AS $$
+DECLARE
+  v_credito credit.credit_applications%ROWTYPE;
+  v_i       NUMERIC(10,6);
+  v_cuota   NUMERIC(19,4);
+  v_saldo   NUMERIC(19,4);
+  v_interes NUMERIC(19,4);
+  v_capital NUMERIC(19,4);
+  v_n       INTEGER;
+BEGIN
+  SELECT * INTO v_credito FROM credit.credit_applications WHERE id = credito_id FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'El crédito % no existe', credito_id
+      USING ERRCODE = 'CR003';
+  END IF;
+
+  IF v_credito.status <> 'approved' THEN
+    RAISE EXCEPTION 'El crédito % no está aprobado (estado actual: %)',
+      credito_id, v_credito.status
+      USING ERRCODE = 'CR001';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM credit.installments WHERE credit_id = credito_id) THEN
+    RAISE EXCEPTION 'El crédito % ya tiene plan de pagos', credito_id
+      USING ERRCODE = 'CR002';
+  END IF;
+
+  v_i     := COALESCE(v_credito.interest_rate, 0);
+  v_saldo := v_credito.approved_amount;
+
+  IF v_i = 0 THEN
+    v_cuota := ROUND(v_saldo / v_credito.term_months, 2);
+  ELSE
+    v_cuota := ROUND(v_saldo * v_i / (1 - POWER(1 + v_i, -v_credito.term_months)), 2);
+  END IF;
+
+  FOR v_n IN 1..v_credito.term_months LOOP
+    IF v_n = v_credito.term_months THEN
+      -- La última cuota liquida el saldo exacto en lugar de repetir la cuota
+      -- redondeada. Sin esto, 3 × 333.33 = 999.99 sobre un principal de 1000 y
+      -- queda un centavo huérfano en los libros.
+      v_interes := ROUND(v_saldo * v_i, 2);
+      v_capital := v_saldo;
+      v_cuota   := v_capital + v_interes;
+    ELSE
+      v_interes := ROUND(v_saldo * v_i, 2);
+      v_capital := v_cuota - v_interes;
+    END IF;
+
+    INSERT INTO credit.installments
+      (credit_id, installment_number, due_date, principal, interest, total_amount)
+    VALUES
+      (credito_id, v_n, (now() + (v_n || ' month')::INTERVAL)::DATE,
+       v_capital, v_interes, v_cuota);
+
+    v_saldo := v_saldo - v_capital;
+  END LOOP;
+END;
+$$ LANGUAGE plpgsql;
+
+COMMENT ON FUNCTION credit.generar_plan_pagos IS
+  'Genera el plan de cuotas por sistema francés. La última cuota absorbe el '
+  'residuo de redondeo para que la suma del capital sea el principal exacto.';
