@@ -30,7 +30,7 @@ Para correr los tests hace falta Node en la máquina (`npm install && npm run te
 | Base de datos | http://localhost:8080 — Adminer                                              |
 | Colas         | http://localhost:15672 — RabbitMQ (`guest`/`guest`)                          |
 
-Credenciales de Adminer: sistema `PostgreSQL`, servidor `postgres`, usuario `postgres`, contraseña `postgres_dev_only`, base `fintech`.
+Credenciales de Adminer: sistema `PostgreSQL`, servidor `postgres`, usuario `postgres`, contraseña es la que se genere en POSTGRES_PASSWORD dentro del .env, base `fintech`.
 
 ## Comandos
 
