@@ -1,12 +1,10 @@
 # Diagrama Entidad-Relación
 
-Entregable del Ejercicio 1. Las decisiones detrás de este modelo están en
-[decisiones.md](decisiones.md).
+Entregable del Ejercicio 1. Las decisiones detrás de este modelo están en [decisiones.md](decisiones.md).
 
 ## Vista general
 
-Tres schemas, uno por servicio. Cada uno se conecta con su propio usuario de
-PostgreSQL y sólo alcanza el suyo.
+Tres schemas, uno por servicio. Cada uno se conecta con su propio usuario de PostgreSQL y sólo alcanza el suyo.
 
 ```mermaid
 erDiagram
@@ -112,10 +110,10 @@ erDiagram
 
 ## Reparto por schema
 
-| Schema   | Tablas                                                     | Dueño            |
-|----------|------------------------------------------------------------|------------------|
-| `auth`   | `users`, `refresh_tokens`                                   | `auth-service`   |
-| `wallet` | `wallets`, `transactions`                                   | `wallet-service` |
+| Schema   | Tablas                                                               | Dueño            |
+| -------- | -------------------------------------------------------------------- | ---------------- |
+| `auth`   | `users`, `refresh_tokens`                                            | `auth-service`   |
+| `wallet` | `wallets`, `transactions`                                            | `wallet-service` |
 | `credit` | `credit_profiles`, `credit_applications`, `installments`, `payments` | `credit-service` |
 
 ## Las relaciones que no son FK
@@ -126,33 +124,23 @@ Tres relaciones del diagrama **no existen como `FOREIGN KEY`** en la base:
 - `users → credit_applications`, `users → credit_profiles`
 - `payments → transactions`
 
-Cruzan schemas, y cada schema pertenece a un servicio distinto con su propio
-usuario de base de datos. Una FK cross-schema ataría los dominios dentro del
-motor: `credit_svc` necesitaría permisos de lectura sobre `auth.users` para que
-PostgreSQL valide la referencia, y eso abre exactamente el acceso que la
-separación busca cerrar. Además haría imposible extraer un servicio a su propia
-instancia el día que el volumen lo pida.
+Cruzan schemas, y cada schema pertenece a un servicio distinto con su propio usuario de base de datos. Una FK cross-schema ataría los dominios dentro del motor: `credit_svc` necesitaría permisos de lectura sobre `auth.users` para que PostgreSQL valide la referencia, y eso abre exactamente el acceso que la separación busca cerrar. Además haría imposible extraer un servicio a su propia instancia el día que el volumen lo pida.
 
-La integridad la sostiene el flujo: el JWT ya prueba que el usuario existe antes
-de que la petición llegue al servicio. Es el mismo trato que se hace en cualquier
-arquitectura de microservicios — se cambia una garantía del motor por
-independencia de despliegue — sólo que aquí es explícito y está documentado.
+La integridad la sostiene el flujo: el JWT ya prueba que el usuario existe antes de que la petición llegue al servicio. Es el mismo trato que se hace en cualquier arquitectura de microservicios — se cambia una garantía del motor por independencia de despliegue — sólo que aquí es explícito y está documentado.
 
-Dentro de cada schema, en cambio, las FK son estrictas: `installments → 
-credit_applications` tiene `ON DELETE CASCADE`, y `transactions → wallets` no
-permite huérfanos.
+Dentro de cada schema, en cambio, las FK son estrictas: `installments →  credit_applications` tiene `ON DELETE CASCADE`, y `transactions → wallets` no permite huérfanos.
 
 ## Invariantes que sostiene el motor
 
 Lo que no depende de que el código de aplicación se porte bien:
 
-| Invariante | Cómo se garantiza |
-|---|---|
-| Una wallet nunca queda en rojo | `CHECK (balance >= 0)` + trigger + función |
-| No hay dos wallets de la misma moneda por usuario | `UNIQUE (user_id, currency)` |
-| Un reintento no duplica dinero | `UNIQUE (idempotency_key)` |
-| No se cobra más que la cuota | `CHECK (paid_amount <= total_amount)` |
-| No hay cuotas repetidas en un crédito | `UNIQUE (credit_id, installment_number)` |
-| Un crédito aprobado tiene monto aprobado | `CHECK` sobre `status` y `approved_amount` |
-| Ningún movimiento por importe cero o negativo | `CHECK (amount > 0)` |
-| El score está en rango | `CHECK (score BETWEEN 300 AND 850)` |
+| Invariante                                        | Cómo se garantiza                          |
+| ------------------------------------------------- | ------------------------------------------ |
+| Una wallet nunca queda en rojo                    | `CHECK (balance >= 0)` + trigger + función |
+| No hay dos wallets de la misma moneda por usuario | `UNIQUE (user_id, currency)`               |
+| Un reintento no duplica dinero                    | `UNIQUE (idempotency_key)`                 |
+| No se cobra más que la cuota                      | `CHECK (paid_amount <= total_amount)`      |
+| No hay cuotas repetidas en un crédito             | `UNIQUE (credit_id, installment_number)`   |
+| Un crédito aprobado tiene monto aprobado          | `CHECK` sobre `status` y `approved_amount` |
+| Ningún movimiento por importe cero o negativo     | `CHECK (amount > 0)`                       |
+| El score está en rango                            | `CHECK (score BETWEEN 300 AND 850)`        |
