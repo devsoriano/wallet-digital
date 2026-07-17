@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import { Pool } from 'pg';
 import Redis from 'ioredis';
+import { pgConfig } from '../pg-env';
 
 /**
  * E2E del crédito contra el stack real: gateway -> credit-service -> rabbit ->
@@ -8,13 +9,7 @@ import Redis from 'ioredis';
  */
 const API = process.env.API_URL ?? 'http://localhost:3000';
 const redis = new Redis({ host: 'localhost', port: 6379 });
-const db = new Pool({
-  host: 'localhost',
-  port: 5432,
-  database: 'fintech',
-  user: 'postgres',
-  password: 'postgres_dev_only',
-});
+const db = new Pool(pgConfig('postgres'));
 
 interface Body {
   id?: string;

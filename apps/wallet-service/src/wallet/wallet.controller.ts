@@ -1,9 +1,11 @@
-import { Controller } from '@nestjs/common';
+import { Controller, UseFilters } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
+import { RpcErrorFilter } from '@app/common';
 import { DepositDto, TransferDto, WALLET_PATTERNS, WithdrawDto } from '@app/contracts';
 import { WalletService } from './wallet.service';
 
 @Controller()
+@UseFilters(new RpcErrorFilter())
 export class WalletController {
   constructor(private readonly wallet: WalletService) {}
 

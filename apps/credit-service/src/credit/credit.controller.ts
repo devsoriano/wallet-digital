@@ -1,10 +1,12 @@
-import { Controller } from '@nestjs/common';
+import { Controller, UseFilters } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
+import { RpcErrorFilter } from '@app/common';
 import { ApplyCreditDto, ApproveCreditDto, CREDIT_PATTERNS, ReportName } from '@app/contracts';
 import { CreditService } from './credit.service';
 import { ReportsService } from './reports.service';
 
 @Controller()
+@UseFilters(new RpcErrorFilter())
 export class CreditController {
   constructor(
     private readonly credit: CreditService,

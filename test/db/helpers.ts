@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { Pool } from 'pg';
+import { pgConfig } from '../pg-env';
 
 /**
  * Pool con el superusuario: los tests necesitan TRUNCATE y crear datos en
@@ -8,11 +9,7 @@ import { Pool } from 'pg';
  * en aislamiento.test.ts, conectando con las credenciales acotadas.
  */
 export const pool = new Pool({
-  host: 'localhost',
-  port: 5432,
-  database: 'fintech',
-  user: 'postgres',
-  password: 'postgres_dev_only',
+  ...pgConfig('postgres'),
   max: 20,
 
   // Una query que se queda esperando un lock muere a los 5s con SQLSTATE 57014

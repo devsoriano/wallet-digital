@@ -8,13 +8,10 @@ import { Pool } from 'pg';
  * tiene, estos tests fallan aquí y no en producción.
  */
 import { restaurarSeed } from './helpers';
+import { pgConfig } from '../pg-env';
 
 const pool = new Pool({
-  host: 'localhost',
-  port: 5432,
-  database: 'fintech',
-  user: 'reporting_svc',
-  password: 'reporting_dev_only',
+  ...pgConfig('reporting_svc'),
   max: 4,
   connectionTimeoutMillis: 5000,
   statement_timeout: 10000,

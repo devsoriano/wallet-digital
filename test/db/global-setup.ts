@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { Pool } from 'pg';
+import { pgConfig } from '../pg-env';
 
 /**
  * Deja la base en un estado conocido antes de que corra el primer test de db.
@@ -13,13 +14,7 @@ import { Pool } from 'pg';
  * Los tests no deben depender de qué corrió antes.
  */
 export default async function globalSetup(): Promise<void> {
-  const pool = new Pool({
-    host: 'localhost',
-    port: 5432,
-    database: 'fintech',
-    user: 'postgres',
-    password: 'postgres_dev_only',
-  });
+  const pool = new Pool(pgConfig('postgres'));
 
   await pool.query(`
     TRUNCATE auth.users, auth.refresh_tokens,

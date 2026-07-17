@@ -1,5 +1,6 @@
-import { Controller } from '@nestjs/common';
+import { Controller, UseFilters } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
+import { RpcErrorFilter } from '@app/common';
 import { AUTH_PATTERNS, LoginDto, RegisterDto } from '@app/contracts';
 import { AuthService } from './auth.service';
 
@@ -8,6 +9,7 @@ import { AuthService } from './auth.service';
  * El único puerto expuesto al exterior es el del gateway.
  */
 @Controller()
+@UseFilters(new RpcErrorFilter())
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
